@@ -119,3 +119,14 @@
 - FILES: snippets/cart-drawer.liquid, locales/en.default.json, locales/ar.json
 - VERIFIED: /cart and /ar/cart return 200 with 0 Liquid errors; empty-drawer markup and Figma CSS present in rendered HTML.
 - NOTES: The transient "✓ <product> was added to your Cart" toast needs a cart-add event hook and is not implemented; checkout remains Shopify-hosted.
+
+### 2026-12-05 — Audit Item 1 re-verified: stale, already fixed
+- DID: Re-checked AUDIT_REPORT Item 1 (mobile mega menu accordion animation). The audit was stale: snippets/header-drawer.liquid already uses a JS-based toggle (`<button aria-expanded aria-controls>` + document-level click handler setting `panel.style.maxHeight`), with working CSS (`max-height: 0` → `scrollHeight` transition, 0.35s cubic-bezier). No dead `details[open] > .menu-drawer__submenu-accordion` rule remains. Updated AUDIT_REPORT.md: Item 1 heading/body marked RESOLVED (audit stale), summary table row 1 set to RESOLVED/No, closing line rewritten — no real issues remain across the 7 audit items.
+- FILES: AUDIT_REPORT.md (heading/body, summary table row 1, closing line), WORKLOG.md
+- NOTES: Minor non-blocking quirks noted but out of scope — accordion maxHeight not reset on window resize; panels stay open when the drawer is closed. Outer drawer container still uses native `<details>` (Dawn shell, unrelated to Item 1). Not committed (commit only on explicit request).
+
+### 2026-12-13 — Reserve Fitting removed (dropped feature)
+- DID: Removed the dropped Reserve Fitting feature after GitHub issue #1 was closed as not_planned. Deleted sections/parischic-reserve-fitting.liquid, snippets/reserve-fitting-modal.liquid and templates/page.reserve-fitting.json. Removed the global modal render from layout/theme.liquid, the reserve_fitting block and its schema from sections/main-product.liquid, the Reserve Fitting button and its schema setting from sections/parischic-visit-us.liquid, and all related EN/AR locale keys (sections.reserve_fitting, product_page.reserve_fitting_btn, product_page.or_call, visit_us.button_2_text). agent.md now records not to reintroduce it.
+- FILES: layout/theme.liquid, sections/main-product.liquid, sections/parischic-visit-us.liquid, locales/en.default.json, locales/ar.json, agent.md, WORKLOG.md
+- VERIFIED: Repo-wide grep for reserve-fitting / openReserveFitting / button_2_text / or_call returns only the agent.md note; both locale JSON files parse; deleted files remain recoverable from git history.
+- NOTES: Live /pages/reserve-fitting already returned 404 before this change. Local source only — no push or publish. Not committed (commit only on explicit request).

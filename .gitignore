@@ -1,3 +1,5 @@
 .env
 .DS_Store
 node_modules/
+AUDIT_REPORT.md
+THEME_OWNER.md

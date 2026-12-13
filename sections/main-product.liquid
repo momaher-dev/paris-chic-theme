@@ -709,19 +709,6 @@
                       <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
                     {%- endif -%}
                   </product-recommendations>
-                {%- when 'reserve_fitting' -%}
-                  <div class="product__reserve-fitting" {{ block.shopify_attributes }}>
-                    <a href="#" class="pc-btn pc-btn--outline" onclick="openReserveFitting(); return false;">
-                      {{ 'sections.product_page.reserve_fitting_btn' | t }}
-                    </a>
-                    {% if block.settings.show_phone != blank %}
-                      <span class="reserve-fitting-phone">{{ 'sections.product_page.or_call' | t }} <span dir="ltr" lang="en">+971 54 310 1985</span></span>
-                    {% endif %}
-                  </div>
-                  <style>
-                    .product__reserve-fitting { margin: 1.5rem 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-                    .reserve-fitting-phone { font-family: var(--font-body-family); font-size: 1.2rem; color: rgba(15,46,80,0.6); }
-                  </style>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
               {%- endcase -%}
@@ -1088,37 +1075,6 @@ sticky-atc { display: none; }
           "label": "Hot Stock Text",
           "default": "🔥 Bought by 47 people in the last 24 hours",
           "info": "Social proof text shown below buy buttons"
-        }
-      ]
-    },
-    {
-      "type": "reserve_fitting",
-      "name": "Reserve Fitting",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "button_text",
-          "label": "Button Text",
-          "default": "Reserve a Fitting"
-        },
-        {
-          "type": "url",
-          "id": "page_url",
-          "label": "Page URL",
-          "info": "Link to the reserve fitting page. Defaults to /pages/reserve-fitting"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_phone",
-          "label": "Show phone number",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "phone_text",
-          "label": "Phone text",
-          "default": "Or call +971 xx xxx xxxx"
         }
       ]
     },

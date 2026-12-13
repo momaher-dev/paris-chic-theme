@@ -81,7 +81,7 @@ No long summaries. No restating the task.
 - Color swatch filter was **removed on purpose** (client decision). Root cause is missing tags in Shopify Admin, not theme code. Don't rebuild or "fix" it.
 - Product image background inconsistencies and tag/count mismatches are catalog/photo issues, not theme bugs. Report them, don't code around them.
 - Contact phone must be **+971 54 310 1985**. If you see another number, flag it.
-- Reserve a Fitting links to `/pages/reserve-fitting`. Chic Club lives at `/pages/chic-club` and signup uses Shopify native customer accounts (`/account/register`).
+- Chic Club lives at `/pages/chic-club` and signup uses Shopify native customer accounts (`/account/register`). Reserve Fitting was removed (13 Dec 2026) — do not reintroduce its buttons or modal.
 - Never ship fake urgency (countdowns, fake "only 2 left"). Live purchase notifications, if present, must be capped to 2-3 and only for in-stock products.
 - Social links: use official brand icons for Instagram, Snapchat, TikTok, Facebook, and make sure each one actually links somewhere.
 - Arabic: translate everything except discount codes and brand names.
