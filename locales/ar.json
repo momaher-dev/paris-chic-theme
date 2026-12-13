@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "password_page": {
@@ -416,7 +425,15 @@
       "link_blog": "المدونة",
       "contact_whatsapp": "تواصل معنا عبر واتساب",
       "we_accept": "نقبل",
-      "copyright": "© {{ year }} DIORAVISION EYEWEAR TRADING L.L.C. جميع الحقوق محفوظة."
+      "copyright": "© {{ year }} DIORAVISION EYEWEAR TRADING L.L.C. جميع الحقوق محفوظة.",
+      "trust_handpicked_title": "مختارة بعناية من أجلك",
+      "trust_handpicked_text": "نظارات فاخرة منتقاة بعناية",
+      "trust_shipping_title": "شحن سريع ومجاني",
+      "trust_shipping_text": "في جميع أنحاء الإمارات العربية المتحدة",
+      "trust_secure_title": "دفع آمن",
+      "trust_secure_text": "إتمام دفع محمي بنسبة 100%",
+      "trust_support_title": "دعم العملاء",
+      "trust_support_text": "نحن هنا للمساعدة"
     },
     "parischic_product": {
       "home": "الرئيسية",
@@ -477,7 +494,12 @@
       "shipping_returns_text": "إرجاع سهل خلال ١٤ يومًا على المنتجات غير المستعملة مع الملصقات. للتفاصيل، زوروا صفحة <a href=\"/pages/refund-return-policy\">سياسة الاسترجاع</a>."
     },
     "header": {
-      "menu": "القائمة"
+      "menu": "القائمة",
+      "announcement": "إعلان",
+      "cart_count": {
+        "one": "{{ count }} عنصر",
+        "other": "{{ count }} عناصر"
+      }
     },
     "page": {
       "title": "عنوان الصفحة"
@@ -491,10 +513,13 @@
       "view_all": "عرض الكل"
     },
     "featured_collection": {
-      "view_all": "عرض الكل"
+      "view_all": "عرض الكل",
+      "view_all_label": "عرض جميع المنتجات في مجموعة {{ collection_name }}"
     },
     "collection_template": {
-      "title": "المجموعة"
+      "title": "المجموعة",
+      "empty": "لم يتم العثور على أي منتجات",
+      "use_fewer_filters_html": "استخدم فلاتر أقل أو <a class=\"&lt;span class='notranslate'&gt;{{ class }}&lt;/span&gt;\" href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">إزالة الكل</a>"
     },
     "product_tags": {
       "handmade_in_france": "مصنوعة يدويًا في فرنسا",
@@ -511,7 +536,8 @@
       "note": "تعليمات خاصة للطلب",
       "estimated_total": "المجموع التقديري",
       "login": {
-        "title": "هل لديك حساب؟"
+        "title": "هل لديك حساب؟",
+        "paragraph_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\" class=\"link underlined-link\">سجل الدخول</a> لإتمام الشراء بشكل أسرع."
       },
       "taxes_included_shipping_at_checkout_without_policy": "الضرائب مشمولة. الخصم والشحن يحسب عند الدفع.",
       "duties_and_taxes_included_shipping_at_checkout_without_policy": "الرسوم الجمركية والضرائب مشمولة. الخصم والشحن يحسب عند الدفع.",
@@ -524,9 +550,19 @@
         "product": "المنتج",
         "price": "السعر",
         "quantity": "الكمية",
-        "total": "المجموع"
+        "total": "المجموع",
+        "image": "صورة المنتج"
       },
-      "product_disclosure": "الإفصاح عن المنتج"
+      "product_disclosure": "الإفصاح عن المنتج",
+      "caption": "عناصر سلة التسوق",
+      "remove_title": "إزالة {{ title }}",
+      "product_disclosures": "إفصاحات المنتج",
+      "cart_quantity_error_html": "يمكنك إضافة {{ quantity }} فقط من هذا العنصر إلى عربتك.",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "الرسوم والضرائب مشمولة. يتم احتساب الخصومات و<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند الدفع.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "الضرائب مشمولة. يتم احتساب الخصومات و<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند الدفع.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "الرسوم الجمركية مشمولة. يتم احتساب الضرائب والخصومات و<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند الدفع.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "يتم احتساب الضرائب والخصومات و<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">الشحن</a> عند الدفع.",
+      "update": "تحديث"
     },
     "quick_order_list": {
       "product": "المنتج",
@@ -534,7 +570,24 @@
       "product_total": "المجموع الفرعي للمنتج",
       "variant_total": "المجموع الفرعي للخيار",
       "total_items": "إجمالي العناصر",
-      "remove_all": "إزالة الكل"
+      "remove_all": "إزالة الكل",
+      "view_cart": "عرض السلة",
+      "each": "{{ money }}/لكل قطعة",
+      "items_added": {
+        "one": "تمت إضافة {{ quantity }} عنصر",
+        "other": "تمت إضافة {{ quantity }} عناصر"
+      },
+      "items_removed": {
+        "one": "تمت إزالة {{ quantity }} عنصر",
+        "other": "تمت إزالة {{ quantity }} عناصر"
+      },
+      "product_variants": "متغيرات المنتج",
+      "remove_all_single_item_confirmation": "هل تود إزالة عنصر واحد من سلة تسوقك؟",
+      "remove_all_items_confirmation": "إزالة جميع العناصر {{ quantity }} من عربتك؟",
+      "cancel": "إلغاء",
+      "min_error": "الحد الأدنى لهذا العنصر هو {{ min }}",
+      "max_error": "يبلغ الحد الأقصى لهذا العنصر {{ max }}",
+      "step_error": "يمكنك فقط إضافة هذا العنصر بمضاعفات قدرها {{ step }}"
     },
     "slideshow": {
       "carousel": "عرض الشرائح",
@@ -750,6 +803,19 @@
       "trust_shipping_title": "شحن سريع",
       "trust_shipping_text": "يُوصَل إلى باب منزلك في جميع أنحاء الإمارات",
       "continue_shopping": "مواصلة التسوق"
+    },
+    "announcements": {
+      "previous_announcement": "الإعلان السابق",
+      "next_announcement": "الإعلان القادم",
+      "carousel": "دوارة",
+      "announcement": "إعلان",
+      "announcement_bar": "شريط الإعلانات"
+    },
+    "collection_list": {
+      "view_all": "عرض الكل"
+    },
+    "video": {
+      "load_video": "تحميل الفيديو: {{ description }}"
     }
   },
   "localization": {
@@ -911,5 +977,14 @@
       "preferred_date": "التاريخ المفضل"
     }
   },
-  "post_message": "المشاركات"
+  "post_message": "المشاركات",
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "فتح اختبار الدفع"
+        }
+      }
+    }
+  }
 }
