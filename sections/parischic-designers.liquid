@@ -130,7 +130,7 @@
 <div id="sp-designers-{{ section.id }}" class="sp-ds">
   <div class="sp-ds__inner">
     <div class="sp-ds__head">
-      <h2 class="sp-ds__title">{{ section.settings.title | default: 'Discover Our Designers' }}</h2>
+      <h2 class="sp-ds__title">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.designers_title' | t }}{%- else -%}{{ section.settings.title | default: 'Discover Our Designers' }}{%- endif -%}</h2>
       {%- if section.settings.all_link != blank -%}
         <a class="sp-ds__all" href="{{ section.settings.all_link }}">{{ section.settings.all_label | default: 'All designers' }} &rarr;</a>
       {%- endif -%}

@@ -250,34 +250,34 @@
 <div id="sp-eyewear-{{ section.id }}" class="sp-ew">
   <div class="sp-ew__inner">
     <div class="sp-ew__head">
-      <h2 class="sp-ew__title">{{ section.settings.title | default: 'Eyewear' }}</h2>
+      <h2 class="sp-ew__title">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.eyewear_title' | t }}{%- else -%}{{ section.settings.title | default: 'Eyewear' }}{%- endif -%}</h2>
       <a
         class="sp-ew__viewall"
         data-viewall
         data-optical-url="{{ optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
         data-sunglasses-url="{{ sunglasses_collection.url | default: routes.all_products_collection_url }}"
         href="{{ optical_collection.url | append: '?view=optical' | default: routes.all_products_collection_url }}"
-      >{{ section.settings.view_all_label | default: 'View all' }}</a>
+      >{%- if request.path contains '/ar' -%}{{ 'sections.collection_list.view_all' | t }}{%- else -%}{{ section.settings.view_all_label | default: 'View all' }}{%- endif -%}</a>
     </div>
 
     <div class="sp-ew__tabs" role="tablist">
       <button type="button" class="sp-ew__tab" role="tab" aria-selected="true" aria-controls="sp-panel-{{ section.id }}-0" id="sp-tab-{{ section.id }}-0">
-        {{ section.settings.tab_optical_label | default: 'Optical Frames' }}
+        {%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.tab_optical' | t }}{%- else -%}{{ section.settings.tab_optical_label | default: 'Optical Frames' }}{%- endif -%}
       </button>
       <button type="button" class="sp-ew__tab" role="tab" aria-selected="false" aria-controls="sp-panel-{{ section.id }}-1" id="sp-tab-{{ section.id }}-1">
-        {{ section.settings.tab_sunglasses_label | default: 'Sunglasses' }}
+        {%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.tab_sunglasses' | t }}{%- else -%}{{ section.settings.tab_sunglasses_label | default: 'Sunglasses' }}{%- endif -%}
       </button>
     </div>
 
     <div class="sp-ew__chips">
       {%- if section.settings.chip_men_label != blank -%}
-        <a class="sp-ew__chip" href="{{ section.settings.chip_men_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_men_label }}</a>
+        <a class="sp-ew__chip" href="{{ section.settings.chip_men_link | default: routes.all_products_collection_url }}">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.chip_men' | t }}{%- else -%}{{ section.settings.chip_men_label }}{%- endif -%}</a>
       {%- endif -%}
       {%- if section.settings.chip_women_label != blank -%}
-        <a class="sp-ew__chip" href="{{ section.settings.chip_women_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_women_label }}</a>
+        <a class="sp-ew__chip" href="{{ section.settings.chip_women_link | default: routes.all_products_collection_url }}">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.chip_women' | t }}{%- else -%}{{ section.settings.chip_women_label }}{%- endif -%}</a>
       {%- endif -%}
       {%- if section.settings.chip_kids_label != blank -%}
-        <a class="sp-ew__chip" href="{{ section.settings.chip_kids_link | default: routes.all_products_collection_url }}">{{ section.settings.chip_kids_label }}</a>
+        <a class="sp-ew__chip" href="{{ section.settings.chip_kids_link | default: routes.all_products_collection_url }}">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.chip_kids' | t }}{%- else -%}{{ section.settings.chip_kids_label }}{%- endif -%}</a>
       {%- endif -%}
     </div>
 
@@ -293,11 +293,11 @@
           {%- if section.settings.show_intro_card -%}
             <li class="sp-ew__intro-item">
               <a class="sp-ew__intro" href="{{ coll.url | default: routes.all_products_collection_url }}">
-                <h3>{{ section.settings.intro_title | default: 'Frames for every day' }}</h3>
+                <h3>{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.intro_title' | t }}{%- else -%}{{ section.settings.intro_title | default: 'Frames for every day' }}{%- endif -%}</h3>
                 {%- if section.settings.intro_text != blank -%}
                   <p>{{ section.settings.intro_text }}</p>
                 {%- endif -%}
-                <span>{{ section.settings.intro_link_label | default: 'Pick your frame' }} &rarr;</span>
+                <span>{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.intro_link' | t }}{%- else -%}{{ section.settings.intro_link_label | default: 'Pick your frame' }}{%- endif -%} &rarr;</span>
               </a>
             </li>
           {%- endif -%}

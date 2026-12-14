@@ -130,3 +130,33 @@
 - FILES: layout/theme.liquid, sections/main-product.liquid, sections/parischic-visit-us.liquid, locales/en.default.json, locales/ar.json, agent.md, WORKLOG.md
 - VERIFIED: Repo-wide grep for reserve-fitting / openReserveFitting / button_2_text / or_call returns only the agent.md note; both locale JSON files parse; deleted files remain recoverable from git history.
 - NOTES: Live /pages/reserve-fitting already returned 404 before this change. Local source only — no push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-13 — Hero split layout for RTL
+- DID: Rebuilt the desktop hero as a true split: image occupies the inline-end half, content sits on an opaque cream panel on the inline-start half. Removed the gradient overlay on desktop so headline/subtext are never over the photo; badge stays on the image side. Scoped to `min-width: 750px` so mobile keeps its stacked layout.
+- FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` at 1440px — image x=0..720, content x=720..1440, overlay `display:none`, no overlap; screenshot `preview_ar_split2.png`. EN is intentionally unchanged — the rule is scoped to `[dir="rtl"]`.
+- NOTES: No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-13 — AR copy wired through locale keys
+- DID: Replaced English section-setting defaults with locale keys on AR paths (`request.path contains '/ar'`) across hero, eyewear tabs/chips/intro, designers, new arrivals, why-us and chic club. Added EN + AR keys under `sections.hero`, `sections.parischic_home`, `sections.why_us.point_*` and `sections.chic_club.body`. Hero AR copy changed to the Try-at-Home wording: headline, subtext and buttons now come from `sections.hero.try_*`.
+- FILES: sections/parischic-hero-slideshow.liquid, sections/parischic-eyewear.liquid, sections/parischic-designers.liquid, sections/parischic-new-arrivals.liquid, sections/parischic-why-us.liquid, sections/parischic-chic-club.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` — headline "جرّبها في بيتك. وادفع فقط مقابل ما تحتفظ به.", buttons ["تسوق نظارات الشمسية", "كيف تعمل"]; both locale files parse after edits. EN paths still use their original section settings.
+- NOTES: Product/vendor names intentionally stay in English. No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-13 — Hero split reverted to Figma layout
+- DID: Removed the RTL-only split-hero rules. Figma VER.2 (Delivery, node `552:3450`) defines a full-width 1440x445 hero with overlay copy, so the section is back to full-bleed image + gradient. Arabic Try-at-Home copy and the other AR locale overrides stay.
+- FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` at 1440px — image 0..1440 full width, RTL gradient overlay present, headline "جرّبها في بيتك. وادفع فقط مقابل ما تحتفظ به.".
+- NOTES: No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-13 — RTL hero image mirrored
+- DID: Added `[dir="rtl"] .sp-media { transform: scaleX(-1); }` so the hero subject sits on the left in Arabic, matching the KSA Home Desktop RTL Figma frame. EN untouched.
+- FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` at 1440px — computed transform `matrix(-1,0,0,1,0,0)`, subject on left, Arabic copy unchanged.
+- NOTES: No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-13 — Hero copy = direct translation of EN
+- DID: Reverted the Try-at-Home campaign wording. AR hero now uses direct translations of the English settings: `sections.hero.heading`, `.subtitle`, `.shop_sunglasses`, `.optical_frames`. Mirrored image and the other AR section overrides stay.
+- FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` — headline "وُلدت في باريس. مستوحاة من العالم.", buttons ["تسوق النظارات الشمسية", "اكتشف إطارات النظارات"].
+- NOTES: No push or publish. Not committed (commit only on explicit request).

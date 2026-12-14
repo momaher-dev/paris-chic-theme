@@ -180,8 +180,8 @@
   <div class="sp-na__inner">
     <div class="sp-na__head">
       <div class="sp-na__headline">
-        <h2 class="sp-na__title">{{ section.settings.title | default: 'New arrivals' }}</h2>
-        <a class="sp-na__viewall" href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}">{{ section.settings.view_all_label | default: 'View all' }} &rarr;</a>
+        <h2 class="sp-na__title">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.new_arrivals_title' | t }}{%- else -%}{{ section.settings.title | default: 'New arrivals' }}{%- endif -%}</h2>
+        <a class="sp-na__viewall" href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}">{%- if request.path contains '/ar' -%}{{ 'sections.collection_list.view_all' | t }}{%- else -%}{{ section.settings.view_all_label | default: 'View all' }}{%- endif -%} &rarr;</a>
       </div>
       <div class="sp-na__chips" role="group" aria-label="{{ section.settings.title | default: 'New arrivals' }}">
         <button type="button" class="sp-na__chip is-active" data-brand="">{{ 'sections.parischic_home.chip_all' | t }}</button>
@@ -241,7 +241,7 @@
 
     {%- if section.settings.view_all_link != blank -%}
       <div class="sp-na__center">
-        <a class="sp-na__all" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | default: 'View all new arrivals' }}</a>
+        <a class="sp-na__all" href="{{ section.settings.view_all_link }}">{%- if request.path contains '/ar' -%}{{ 'sections.parischic_home.view_all_new' | t }}{%- else -%}{{ section.settings.view_all_label | default: 'View all new arrivals' }}{%- endif -%}</a>
       </div>
     {%- endif -%}
   </div>

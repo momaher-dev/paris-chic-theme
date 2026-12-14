@@ -177,6 +177,9 @@
   [dir="rtl"] #sp-hero-{{ section.id }} .sp-overlay {
     background: linear-gradient(270deg, rgba(255,252,247,0.92) 0%, rgba(255,252,247,0.72) 34%, rgba(255,252,247,0.18) 58%, rgba(255,252,247,0) 72%);
   }
+  [dir="rtl"] #sp-hero-{{ section.id }} .sp-media {
+    transform: scaleX(-1);
+  }
   [dir="rtl"] #sp-hero-{{ section.id }} .sp-badge {
     right: auto;
     left: clamp(16px, 3.7vw, 53px);
@@ -233,6 +236,20 @@
 </style>
 
 {%- for block in section.blocks limit:1 -%}
+{%- assign hero_headline = block.settings.headline -%}
+{%- assign hero_subtext = block.settings.subtext -%}
+{%- assign hero_btn1 = block.settings.btn1_label -%}
+{%- assign hero_btn2 = block.settings.btn2_label -%}
+{%- assign hero_badge_title = block.settings.badge_title -%}
+{%- assign hero_badge_text = block.settings.badge_text -%}
+{%- if request.locale.iso_code contains 'ar' or request.path contains '/ar' -%}
+  {%- assign hero_headline = 'sections.hero.heading' | t -%}
+  {%- assign hero_subtext = 'sections.hero.subtitle' | t -%}
+  {%- assign hero_btn1 = 'sections.hero.shop_sunglasses' | t -%}
+  {%- assign hero_btn2 = 'sections.hero.optical_frames' | t -%}
+  {%- assign hero_badge_title = 'sections.hero.badge_title' | t -%}
+  {%- assign hero_badge_text = 'sections.hero.badge_text' | t -%}
+{%- endif -%}
 <div id="sp-hero-{{ section.id }}" class="sp-hero-slideshow">
   <div class="sp-slides-wrapper">
     {%- if section.settings.video_url != blank -%}
@@ -249,18 +266,18 @@
     <div class="sp-overlay"></div>
     <div class="sp-content">
       <div class="sp-content-inner">
-        {%- if block.settings.headline != blank -%}
-          <h2 class="sp-headline">{{ block.settings.headline }}</h2>
+        {%- if hero_headline != blank -%}
+          <h2 class="sp-headline">{{ hero_headline }}</h2>
         {%- endif -%}
-        {%- if block.settings.subtext != blank -%}
-          <p class="sp-subtext">{{ block.settings.subtext }}</p>
+        {%- if hero_subtext != blank -%}
+          <p class="sp-subtext">{{ hero_subtext }}</p>
         {%- endif -%}
         <div class="sp-buttons">
-          {%- if block.settings.btn1_label != blank -%}
-            <a href="{{ block.settings.btn1_link | default: routes.all_products_collection_url }}" class="pc-btn pc-btn--primary">{{ block.settings.btn1_label }}</a>
+          {%- if hero_btn1 != blank -%}
+            <a href="{{ block.settings.btn1_link | default: routes.all_products_collection_url }}" class="pc-btn pc-btn--primary">{{ hero_btn1 }}</a>
           {%- endif -%}
-          {%- if block.settings.btn2_label != blank and block.settings.btn2_link != blank -%}
-            <a href="{{ block.settings.btn2_link }}" class="pc-btn sp-btn-soft">{{ block.settings.btn2_label }}</a>
+          {%- if hero_btn2 != blank and block.settings.btn2_link != blank -%}
+            <a href="{{ block.settings.btn2_link }}" class="pc-btn sp-btn-soft">{{ hero_btn2 }}</a>
           {%- endif -%}
         </div>
       </div>
@@ -273,8 +290,8 @@
       {%- endif -%}
     </span>
     <span>
-      <strong>{{ block.settings.badge_title }}</strong>
-      <em>{{ block.settings.badge_text | replace: '→', '<span class="sp-badge__arrow">→</span>' }}</em>
+      <strong>{{ hero_badge_title }}</strong>
+      <em>{{ hero_badge_text | replace: '→', '<span class="sp-badge__arrow">→</span>' }}</em>
     </span>
   </a>
 </div>

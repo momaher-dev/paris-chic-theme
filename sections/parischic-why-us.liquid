@@ -129,9 +129,17 @@
 
 <div id="sp-why-{{ section.id }}" class="sp-why">
   <div class="sp-why__inner">
-    <h2 class="sp-why__title">{{ section.settings.title | default: 'Why Paris Chic' }}</h2>
+    <h2 class="sp-why__title">{%- if request.path contains '/ar' -%}{{ 'sections.why_us.heading' | t }}{%- else -%}{{ section.settings.title | default: 'Why Paris Chic' }}{%- endif -%}</h2>
     <div class="sp-why__cards">
       {%- for block in section.blocks -%}
+        {%- assign why_title = block.settings.title -%}
+        {%- if request.path contains '/ar' -%}
+          {%- case forloop.index -%}
+            {%- when 1 -%}{%- assign why_title = 'sections.why_us.point_1_title' | t -%}
+            {%- when 2 -%}{%- assign why_title = 'sections.why_us.point_2_title' | t -%}
+            {%- when 3 -%}{%- assign why_title = 'sections.why_us.point_3_title' | t -%}
+          {%- endcase -%}
+        {%- endif -%}
         {%- assign panel_image = 'why-us-panel-4e2fa7.png' | asset_url -%}
         {%- if block.settings.image != blank -%}
           {%- assign panel_image = block.settings.image | image_url: width: 1600 -%}
@@ -149,7 +157,7 @@
         >
           <span class="sp-why__plus" aria-hidden="true">+</span>
           <div class="sp-why__panel-inner">
-            <h3>{{ block.settings.title }}</h3>
+            <h3>{{ why_title }}</h3>
             <p>{{ block.settings.text }}</p>
           </div>
         </div>

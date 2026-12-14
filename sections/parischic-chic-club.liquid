@@ -91,8 +91,8 @@
 <div id="sp-chic-{{ section.id }}" class="sp-chic">
   <div class="sp-chic__inner">
     <div class="sp-chic__copy">
-      <h2 class="sp-chic__title">{{ section.settings.title | default: 'Join the Chic Club' }}</h2>
-      <p class="sp-chic__body">{{ section.settings.body | default: 'New designers, new arrivals and members-only offers. Get 25% off your first online order.' }}</p>
+      <h2 class="sp-chic__title">{%- if request.path contains '/ar' -%}{{ 'sections.chic_club.title' | t }}{%- else -%}{{ section.settings.title | default: 'Join the Chic Club' }}{%- endif -%}</h2>
+      <p class="sp-chic__body">{%- if request.path contains '/ar' -%}{{ 'sections.chic_club.body' | t }}{%- else -%}{{ section.settings.body | default: 'New designers, new arrivals and members-only offers. Get 25% off your first online order.' }}{%- endif -%}</p>
     </div>
 
     {%- form 'customer', class: 'sp-chic__form' -%}
