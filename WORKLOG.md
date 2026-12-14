@@ -155,6 +155,12 @@
 - VERIFIED: Local preview `/ar-ae` at 1440px — computed transform `matrix(-1,0,0,1,0,0)`, subject on left, Arabic copy unchanged.
 - NOTES: No push or publish. Not committed (commit only on explicit request).
 
+### 2026-12-13 — AR why-us first panel image fixed
+- DID: In AR, Translate & Adapt had translated the first panel's `image_asset` string into Arabic characters, producing a 404 asset URL and a blank panel. Pinned that panel to the canonical `why-us-panel-4e2fa7.png` on AR paths; EN and other panels unchanged.
+- FILES: sections/parischic-why-us.liquid, WORKLOG.md
+- VERIFIED: Local preview `/ar-ae` — open panel background URL is `.../assets/why-us-panel-4e2fa7.png` with HEAD 200.
+- NOTES: Live store still has the broken translated setting until this is pushed. No push or publish. Not committed (commit only on explicit request).
+
 ### 2026-12-13 — Hero copy = direct translation of EN
 - DID: Reverted the Try-at-Home campaign wording. AR hero now uses direct translations of the English settings: `sections.hero.heading`, `.subtitle`, `.shop_sunglasses`, `.optical_frames`. Mirrored image and the other AR section overrides stay.
 - FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
