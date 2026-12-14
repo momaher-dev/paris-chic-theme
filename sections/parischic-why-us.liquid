@@ -146,6 +146,9 @@
         {%- elsif block.settings.image_asset != blank -%}
           {%- assign panel_image = block.settings.image_asset | asset_url -%}
         {%- endif -%}
+        {%- if request.path contains '/ar' and forloop.index == 1 -%}
+          {%- assign panel_image = 'why-us-panel-4e2fa7.png' | asset_url -%}
+        {%- endif -%}
         <div
           class="sp-why__panel{% if forloop.first %} is-open{% endif %}"
           style="--panel-img: url({{ panel_image }}); --panel-pos: {{ block.settings.image_position | default: 'center' }};"
