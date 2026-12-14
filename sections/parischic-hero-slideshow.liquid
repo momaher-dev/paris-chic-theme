@@ -9,7 +9,7 @@
   #sp-hero-{{ section.id }} .sp-slides-wrapper {
     position: relative;
     width: 100%;
-    height: {{ section.settings.slide_height_desktop }}px;
+    height: clamp(400px, calc(100vw * 445 / 1440), 720px);
     min-height: 400px;
     overflow: hidden;
   }
@@ -19,7 +19,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 68% center;
+    object-position: 68% 25%;
   }
   #sp-hero-{{ section.id }} .sp-overlay {
     position: absolute;

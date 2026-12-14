@@ -149,9 +149,13 @@
         {%- if request.path contains '/ar' and forloop.index == 1 -%}
           {%- assign panel_image = 'why-us-panel-4e2fa7.png' | asset_url -%}
         {%- endif -%}
+        {%- assign panel_pos = block.settings.image_position | default: 'center' -%}
+        {%- if block.settings.image_asset contains 'lpl' -%}
+          {%- assign panel_pos = 'center 20%' -%}
+        {%- endif -%}
         <div
           class="sp-why__panel{% if forloop.first %} is-open{% endif %}"
-          style="--panel-img: url({{ panel_image }}); --panel-pos: {{ block.settings.image_position | default: 'center' }};"
+          style="--panel-img: url({{ panel_image }}); --panel-pos: {{ panel_pos }};"
           role="button"
           tabindex="0"
           aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"

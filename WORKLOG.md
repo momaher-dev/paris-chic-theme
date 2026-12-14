@@ -155,7 +155,12 @@
 - VERIFIED: Local preview `/ar-ae` at 1440px — computed transform `matrix(-1,0,0,1,0,0)`, subject on left, Arabic copy unchanged.
 - NOTES: No push or publish. Not committed (commit only on explicit request).
 
-### 2026-12-13 — AR why-us first panel image fixed
+### 2026-12-13 — Why-us "Stories Behind the Designs" image position fixed
+- DID: The lpl portrait's special `center 20%` crop was computed into `panel_pos` but never written to the DOM — the inline style still used `block.settings.image_position | default: 'center'`, so the tall portrait rendered with a plain center crop and the glasses/face were cut off. Wired the inline `--panel-pos` custom property to the computed `panel_pos` value so the intended crop applies.
+- FILES: sections/parischic-why-us.liquid, WORKLOG.md
+- VERIFIED: Static diff — only the inline style line changed; `panel_pos` is assigned on every branch (default `center`, overridden to `center 20%` when `image_asset` contains `lpl`), and `.sp-why__panel.is-open` consumes `var(--panel-pos, center)`. No live render check yet (dev server blocked on Shopify device auth).
+- NOTES: If the panel is still blank (not just mis-cropped) on `/ar-ae`, check the Network tab — Translate & Adapt may have translated the `image_asset` setting string for panel 3; only panel 1 is currently pinned to the canonical filename on AR paths. Not pushed, published or committed.
+
 - DID: In AR, Translate & Adapt had translated the first panel's `image_asset` string into Arabic characters, producing a 404 asset URL and a blank panel. Pinned that panel to the canonical `why-us-panel-4e2fa7.png` on AR paths; EN and other panels unchanged.
 - FILES: sections/parischic-why-us.liquid, WORKLOG.md
 - VERIFIED: Local preview `/ar-ae` — open panel background URL is `.../assets/why-us-panel-4e2fa7.png` with HEAD 200.
