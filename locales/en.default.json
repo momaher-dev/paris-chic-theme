@@ -374,6 +374,7 @@
       "price": "Price",
       "sort_newest": "New Collection",
       "clear_all": "Clear all",
+      "show_frames": "Show {{ count }} frames",
       "showing": "Showing {{ shown }} of {{ total }}",
       "load_more": "Load more"
     },

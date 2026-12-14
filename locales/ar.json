@@ -677,6 +677,7 @@
       "price": "السعر",
       "sort_newest": "المجموعة الجديدة",
       "clear_all": "مسح الكل",
+      "show_frames": "عرض {{ count }} إطار",
       "showing": "عرض {{ shown }} من {{ total }}",
       "load_more": "عرض المزيد"
     },

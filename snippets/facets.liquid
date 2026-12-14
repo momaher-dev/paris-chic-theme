@@ -77,7 +77,7 @@
                     </a>
                   </facet-remove>
                 </div>
-                {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+                {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
                   
                   {%- for value in filter.active_values -%}
                     <facet-remove>
@@ -110,13 +110,13 @@
                     {%- endif -%}
                   {% endif %}
                 
-                {%- endif -%}{%- endfor -%}
+                {%- endif -%}{%- endunless -%}{%- endfor -%}
               </div>
             {%- endif -%}
 
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
-            {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+            {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
               
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
@@ -342,12 +342,12 @@
                   </details>
               {% endcase %}
             
-            {%- endif -%}{%- endfor -%}
+            {%- endif -%}{%- endunless -%}{%- endfor -%}
           </div>
           {% comment %} Pills after filtes on filter type horizontal {% endcomment %}
           {%- if filter_type == 'horizontal' -%}
             <div class="active-facets active-facets-desktop">
-              {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+              {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
                 
                 {%- for value in filter.active_values -%}
                   <facet-remove>
@@ -380,7 +380,7 @@
                   {%- endif -%}
                 {% endif %}
               
-              {%- endif -%}{%- endfor -%}
+              {%- endif -%}{%- endunless -%}{%- endfor -%}
               <facet-remove class="active-facets__button-wrapper">
                 <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
                   <span>{{ 'products.facets.clear_all' | t }}</span>
@@ -519,7 +519,7 @@
               class="mobile-facets__main has-submenu gradient"
             >
               {%- if enable_filtering -%}
-                {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+                {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
                   
                   {% liquid
                     assign presentation = filter.presentation | default: default_presentation
@@ -726,7 +726,7 @@
                       </details>
                   {% endcase %}
                 
-                {%- endif -%}{%- endfor -%}
+                {%- endif -%}{%- endunless -%}{%- endfor -%}
               {%- endif -%}
 
               {%- if enable_sorting -%}
@@ -768,7 +768,7 @@
               <div class="mobile-facets__footer">
                 <facet-remove class="mobile-facets__clear-wrapper">
                   <a href="{{ results_url }}" class="mobile-facets__clear underlined-link">
-                    {{- 'products.facets.clear_all' | t -}}
+                    {{- 'sections.parischic_collection.clear_all' | t -}}
                   </a>
                 </facet-remove>
                 <button
@@ -776,7 +776,7 @@
                   class="button button--primary"
                   onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                 >
-                  {{ 'products.facets.apply' | t }}
+                  {{ 'sections.parischic_collection.show_frames' | t: count: results.products_count }}
                 </button>
               </div>
             </div>
@@ -796,7 +796,7 @@
   </menu-drawer>
 
   <div class="active-facets active-facets-mobile medium-hide large-up-hide">
-    {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+    {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
       
       {%- for value in filter.active_values -%}
         <facet-remove>
@@ -830,7 +830,7 @@
         {%- endif -%}
       {%- endif -%}
     
-    {%- endif -%}{%- endfor -%}
+    {%- endif -%}{%- endunless -%}{%- endfor -%}
     <facet-remove class="active-facets__button-wrapper">
       <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
         <span>{{ 'products.facets.clear_all' | t }}</span>
@@ -911,7 +911,7 @@
     <facet-filters-form class="facets facets-pill small-hide">
       <form id="FacetFiltersPillsForm" class="facets__form">
         <div class="active-facets active-facets-desktop">
-          {%- for filter in results.filters -%}{%- if filter.label != 'Color' -%}
+          {%- for filter in results.filters -%}{%- unless filter.label == 'Size' or filter.param_name contains 'size' -%}{%- if filter.label != 'Color' -%}
             
             {%- for value in filter.active_values -%}
               <facet-remove>
@@ -945,7 +945,7 @@
               {%- endif -%}
             {%- endif -%}
           
-          {%- endif -%}{%- endfor -%}
+          {%- endif -%}{%- endunless -%}{%- endfor -%}
           <facet-remove class="active-facets__button-wrapper">
             <a href="{{ results_url }}" class="active-facets__button-remove underlined-link">
               <span>{{ 'products.facets.clear_all' | t }}</span>
