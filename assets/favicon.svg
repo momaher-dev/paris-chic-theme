@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Paris Chic">
+  <rect width="64" height="64" rx="12" fill="#0A1128"/>
+  <path fill="#F8F5F2" d="M32 6 L35 20 H29 Z"/>
+  <path fill="#F8F5F2" d="M30 21 H34 V27 H30 Z"/>
+  <path fill="#F8F5F2" d="M32 26 C27 26 25 36 22 48 L15 58 H23 L27 45 H37 L41 58 H49 L42 48 C39 36 37 26 32 26 Z"/>
+  <rect x="24" y="41" width="16" height="3" fill="#0A1128"/>
+  <rect x="17" y="52" width="30" height="2.5" fill="#0A1128"/>
+</svg>

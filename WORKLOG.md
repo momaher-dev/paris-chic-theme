@@ -183,3 +183,8 @@
 - FILES: snippets/card-product.liquid, sections/parischic-footer.liquid, sections/header.liquid, sections/parischic-product.liquid, sections/parischic-related.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
 - VERIFIED: grep for Try it now / Social media / Wishlist / Add to Wishlist in the five listed Liquid files returns 0 matches; both locale JSON files parse with all four keys present in EN + AR. No local dev server available, so no live render check — these are key substitutions only.
 - NOTES: No push or publish. Not committed (commit only on explicit request).
+### 2026-12-15 — Favicon 404 fix (issue #3)
+- DID: Added bundled `assets/favicon.svg` (navy rounded square, cream Eiffel-tower mark using the store palette `#0A1128` / `#F8F5F2`). `layout/theme.liquid` now always emits a `<link rel="icon">`: it uses `settings.favicon` when configured and falls back to the bundled asset otherwise, so the browser no longer requests `/favicon.ico`.
+- FILES: assets/favicon.svg, layout/theme.liquid, WORKLOG.md
+- VERIFIED: Static diff — only the head icon block changed; SVG parses as XML; no other theme files touched. Network/render verification still needs a local preview (dev server is blocked on Shopify CLI device auth, issue #7).
+- NOTES: Merchant can still set a custom brand favicon in Theme settings without a code change. No push or publish. Not committed (commit only on explicit request).
