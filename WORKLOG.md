@@ -171,3 +171,9 @@
 - FILES: sections/parischic-hero-slideshow.liquid, WORKLOG.md
 - VERIFIED: Local preview `/ar-ae` — headline "وُلدت في باريس. مستوحاة من العالم.", buttons ["تسوق النظارات الشمسية", "اكتشف إطارات النظارات"].
 - NOTES: No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-15 — Cart returns copy: draft markers removed
+- DID: Removed the `(TBC)` draft marker from the cart's `sections.pc_cart.trust_returns` in EN (`"14-day returns (TBC)"` → `"14-day returns"`) and the equivalent Arabic marker `(قيد التأكيد)` in AR (`"إرجاع خلال 14 يوماً (قيد التأكيد)"` → `"إرجاع خلال 14 يوماً"`). Both now match the already-clean `sections.parischic_product.trust_returns` values. No other trust strings touched.
+- FILES: locales/en.default.json, locales/ar.json, WORKLOG.md
+- VERIFIED: Both locale JSON files parse; `grep -rn -E 'TBC|قيد التأكيد' locales sections` returns 0 results; scoped diff shows exactly two changed lines (the `sections.pc_cart.trust_returns` values), all other trust strings unchanged. No local dev server was listening on 929x, so a live cart render was not re-checked — this is a string-value-only change and cannot introduce Liquid errors.
+- NOTES: No push or publish. Not committed (commit only on explicit request).
