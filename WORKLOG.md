@@ -176,4 +176,10 @@
 - DID: Removed the `(TBC)` draft marker from the cart's `sections.pc_cart.trust_returns` in EN (`"14-day returns (TBC)"` → `"14-day returns"`) and the equivalent Arabic marker `(قيد التأكيد)` in AR (`"إرجاع خلال 14 يوماً (قيد التأكيد)"` → `"إرجاع خلال 14 يوماً"`). Both now match the already-clean `sections.parischic_product.trust_returns` values. No other trust strings touched.
 - FILES: locales/en.default.json, locales/ar.json, WORKLOG.md
 - VERIFIED: Both locale JSON files parse; `grep -rn -E 'TBC|قيد التأكيد' locales sections` returns 0 results; scoped diff shows exactly two changed lines (the `sections.pc_cart.trust_returns` values), all other trust strings unchanged. No local dev server was listening on 929x, so a live cart render was not re-checked — this is a string-value-only change and cannot introduce Liquid errors.
+- NOTES: No push or publish. Committed as 23186ed and merged into main; live theme publish still pending.
+
+### 2026-12-15 — AR hardcoded strings localized (issue #5)
+- DID: Replaced the remaining hardcoded English user-facing strings on AR paths with locale keys: card-product "Try it now" → `sections.parischic_product.try_it_now` (existing key), "Add to Wishlist" title → `general.add_to_wishlist` (new), footer "Social media" heading → `sections.parischic_footer.social_media` (new), and the four "Wishlist" aria-labels (header, PDP, related, card) → `general.wishlist` (new). New keys added to EN + AR together; EN values match the original English text so EN paths are unchanged.
+- FILES: snippets/card-product.liquid, sections/parischic-footer.liquid, sections/header.liquid, sections/parischic-product.liquid, sections/parischic-related.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
+- VERIFIED: grep for Try it now / Social media / Wishlist / Add to Wishlist in the five listed Liquid files returns 0 matches; both locale JSON files parse with all four keys present in EN + AR. No local dev server available, so no live render check — these are key substitutions only.
 - NOTES: No push or publish. Not committed (commit only on explicit request).

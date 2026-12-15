@@ -9,6 +9,8 @@
  */
 {
   "general": {
+    "wishlist": "قائمة الرغبات",
+    "add_to_wishlist": "أضف إلى قائمة الرغبات",
     "password_page": {
       "login_form_heading": "ادخُل إلى المتجر باستخدام كلمة المرور:",
       "login_password_button": "ادخُل باستخدام كلمة المرور",
@@ -402,6 +404,7 @@
       "newsletter_placeholder": "أدخل بريدك الإلكتروني",
       "newsletter_button": "إرسال",
       "shop_heading": "تسوق",
+      "social_media": "وسائل التواصل الاجتماعي",
       "link_home": "الرئيسية",
       "link_shop": "تسوق",
       "link_about": "من نحن",

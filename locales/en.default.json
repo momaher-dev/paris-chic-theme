@@ -9,6 +9,8 @@
  */
 {
   "general": {
+    "wishlist": "Wishlist",
+    "add_to_wishlist": "Add to Wishlist",
     "password_page": {
       "login_form_heading": "Enter store using password:",
       "login_password_button": "Enter using password",
@@ -643,6 +645,7 @@
     },
     "parischic_footer": {
       "shop_heading": "SHOP",
+      "social_media": "Social media",
       "link_home": "Home",
       "link_shop": "Shop",
       "link_search": "Search",

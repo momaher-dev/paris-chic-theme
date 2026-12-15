@@ -148,11 +148,11 @@
               {%- if show_vendor and card_product.vendor != blank -%}
                 <span class="card__vendor-badge">{{ card_product.vendor }}</span>
               {%- endif -%}
-              <span class="card__wishlist" data-wish-handle="{{ card_product.handle }}" title="Add to Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+              <span class="card__wishlist" data-wish-handle="{{ card_product.handle }}" title="{{ 'general.add_to_wishlist' | t }}"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
               {%- if card_product.available == false -%}
                 <span class="card__sold-out-badge">{{ 'products.product.sold_out' | t }}</span>
               {%- endif -%}
-              <a class="card__try-now" href="{{ card_product.url }}">Try it now</a>
+              <a class="card__try-now" href="{{ card_product.url }}">{{ 'sections.parischic_product.try_it_now' | t }}</a>
               <a class="card__plus-btn" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">+</a>
             </div>
           {%- else -%}
