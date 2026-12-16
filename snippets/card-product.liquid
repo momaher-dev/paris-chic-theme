@@ -251,10 +251,10 @@
 
               <div class="price price--centered">
                 {%- if card_product.compare_at_price > card_product.price -%}
-                  <span class="price-item price-item--sale">AED. {{ card_product.price | money_without_currency | replace: '.00', '' }}</span>
-                  <s class="price-item price-item--regular">AED. {{ card_product.compare_at_price | money_without_currency | replace: '.00', '' }}</s>
+                  <span class="price-item price-item--sale">AED {{ card_product.price | money_without_currency | replace: '.00', '' }}</span>
+                  <s class="price-item price-item--regular">AED {{ card_product.compare_at_price | money_without_currency | replace: '.00', '' }}</s>
                 {%- else -%}
-                  <span class="price-item price-item--regular">AED. {{ card_product.price | money_without_currency | replace: '.00', '' }}</span>
+                  <span class="price-item price-item--regular">AED {{ card_product.price | money_without_currency | replace: '.00', '' }}</span>
                 {%- endif -%}
               </div>
               {%- assign color_option = card_product.options_by_name['Color'] -%}
