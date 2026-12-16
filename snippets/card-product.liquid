@@ -145,7 +145,6 @@
               {%- if card_product.available == false -%}
                 <span class="card__sold-out-badge">{{ 'products.product.sold_out' | t }}</span>
               {%- endif -%}
-              <a class="card__try-now" href="{{ card_product.url }}">{{ 'sections.parischic_product.try_it_now' | t }}</a>
               <a class="card__plus-btn" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">+</a>
             </div>
           {%- else -%}
