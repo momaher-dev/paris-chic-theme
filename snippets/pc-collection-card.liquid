@@ -1,7 +1,6 @@
 {% comment %}Figma collection product card{% endcomment %}
 {%- liquid
   assign card_image = product.featured_image
-  assign tryon_url = routes.root_url | append: 'pages/tryon?product=' | append: product.handle
 -%}
 <div class="pc-card" {{ card_attributes }}>
   <div class="pc-card__media">
@@ -11,7 +10,6 @@
     <span class="pc-card__heart" aria-hidden="true">
       <svg viewBox="0 0 20 20" fill="none"><path d="M10 16.5S3 12.4 3 7.9A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 7 1.9c0 4.5-7 8.6-7 8.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
     </span>
-    <a class="pc-card__try" href="{{ tryon_url }}">{{ 'sections.parischic_product.try_it_now' | t }}</a>
     <span class="pc-card__add" aria-hidden="true">+</span>
   </div>
   <p class="pc-card__brand">{{ product.vendor | escape }}</p>
