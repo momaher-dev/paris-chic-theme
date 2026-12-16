@@ -167,11 +167,16 @@
   }
   .header__icon--cart .svg-wrapper,
   .header__icon--cart .icon {
-    width: 44px;
-    height: 44px;
+    width: 20px;
+    height: 20px;
     flex: 0 0 auto;
   }
   .header__icon--cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     margin-right: 0;
     margin-left: 0;
   }
@@ -408,9 +413,9 @@
     .pc-header-search input { display: none; }
     .header__icons { gap: 18px; flex: 0 0 auto; margin-left: auto; }
     .header__icon--wishlist { display: inline-flex; }
-    .header__icon--cart .svg-wrapper,
-    .header__icon--cart .icon { width: 26px; height: 26px; }
     .header__icon .svg-wrapper { width: 26px; height: 26px; }
+    .header__icon--cart .svg-wrapper,
+    .header__icon--cart .icon { width: 20px; height: 20px; }
     .header__icon .cart-count-bubble {
       width: 18px;
       height: 18px;
