@@ -728,17 +728,6 @@
     endif
   endfor
 -%}
-{%- paginate collection.products by 12 -%}
-
-<div class="pc-filter-drawer" id="pc-filter-drawer-{{ section.id }}" hidden>
-  <div class="pc-filter-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
-    <div class="pc-filter-drawer__top">
-      <h2 class="pc-filter-drawer__title">{{ 'sections.parischic_collection.filters' | t }}</h2>
-      <button type="button" class="pc-filter-drawer__close" data-pc-filter-close aria-label="{{ 'accessibility.close' | t }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-    </div>
-    <div class="pc-filter-drawer__body">
       {%- assign pc_vendor_str = '' -%}
       {%- assign pc_shape_str = '' -%}
       {%- assign pc_colour_str = '' -%}
@@ -768,6 +757,18 @@
       {%- assign pc_colours = pc_colour_str | split: ',' | uniq -%}
       {%- assign pc_materials = pc_material_str | split: ',' | uniq -%}
       {%- assign pc_sizes = pc_size_str | split: ',' | uniq -%}
+
+{%- paginate collection.products by 12 -%}
+
+<div class="pc-filter-drawer" id="pc-filter-drawer-{{ section.id }}" hidden>
+  <div class="pc-filter-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
+    <div class="pc-filter-drawer__top">
+      <h2 class="pc-filter-drawer__title">{{ 'sections.parischic_collection.filters' | t }}</h2>
+      <button type="button" class="pc-filter-drawer__close" data-pc-filter-close aria-label="{{ 'accessibility.close' | t }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="pc-filter-drawer__body">
       {%- if pc_vendors.size > 1 -%}
       <details class="pc-filter-group" open>
         <summary>{{ 'sections.parischic_collection.filter_designer' | t }}{{ chevron }}</summary>
