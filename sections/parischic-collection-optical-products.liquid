@@ -475,6 +475,7 @@
         font-family: var(--font-body-family); font-size: 12px; color: #0A1128; cursor: pointer; background: #FFFFFF;
       }
       .pc-filter-tile.is-active { border-color: #A4161A; background: #F8F5F2; }
+      a.pc-filter-tile { text-decoration: none; }
       .pc-filter-tile svg { width: 24px; height: 24px; }
       .pc-filter-swatches { display: flex; gap: 12px; }
       .pc-filter-swatch {
@@ -754,6 +755,15 @@
         {%- endfor -%}
       {%- endfor -%}
       {%- endpaginate -%}
+      {%- assign pc_shape_param = '' -%}
+      {%- for pc_filter in collection.filters -%}
+        {%- if pc_filter.param_name contains 'eyewear-frame-design' -%}
+          {%- assign pc_shape_param = pc_filter.param_name -%}
+          {%- for pc_value in pc_filter.values -%}
+            {%- assign pc_shape_str = pc_shape_str | append: pc_value.label | append: ',' -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
       {%- assign pc_vendors = pc_vendor_str | split: ',' | uniq -%}
       {%- assign pc_shapes = pc_shape_str | split: ',' | uniq -%}
       {%- assign pc_colours = pc_colour_str | split: ',' | uniq -%}
@@ -783,7 +793,17 @@
       <details class="pc-filter-group" open>
         <summary>{{ 'sections.parischic_collection.filter_shape' | t }}{{ chevron }}</summary>
         <div class="pc-filter-group__content"><div class="pc-filter-tiles">
-          {%- for pc_s in pc_shapes -%}<button type="button" class="pc-filter-tile" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_s | escape }}</button>{%- endfor -%}
+          {%- for pc_s in pc_shapes -%}
+            {%- if pc_s != blank -%}
+              {%- assign pc_shape_value = '' -%}
+              {%- for pc_filter in collection.filters -%}
+                {%- if pc_filter.param_name contains 'eyewear-frame-design' -%}
+                  {%- for pc_value in pc_filter.values -%}{%- if pc_value.label == pc_s -%}{%- assign pc_shape_value = pc_value.value -%}{%- endif -%}{%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if pc_shape_value != blank -%}<a class="pc-filter-tile" href="{{ collection.url }}?{{ pc_shape_param }}={{ pc_shape_value | url_encode }}">{{ pc_s | escape }}</a>{%- else -%}<button type="button" class="pc-filter-tile" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_s | escape }}</button>{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
         </div></div>
       </details>
       {%- endif -%}
