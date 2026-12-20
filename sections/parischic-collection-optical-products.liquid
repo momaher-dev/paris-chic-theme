@@ -1346,7 +1346,7 @@
         var i = selected[key].indexOf(value);
         if (i >= 0) selected[key].splice(i, 1); else selected[key].push(value);
         chip.classList.toggle('is-active', i < 0);
-        if (!chip.closest('.pc-filter-drawer')) apply();
+        apply();
         return;
       }
       if (e.target.closest('[data-pc-filter-clear]')) {
