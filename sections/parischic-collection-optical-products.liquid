@@ -777,7 +777,8 @@
         <div class="pc-filter-group__content"><div class="pc-filter-swatches">
           {%- for pc_c in pc_colours -%}
             {%- assign pc_colour_hex = '#6E6E6E' -%}
-            {%- case pc_c | downcase -%}
+            {%- assign pc_colour_key = pc_c | downcase -%}
+            {%- case pc_colour_key -%}
               {%- when 'black' -%}{%- assign pc_colour_hex = '#1A1A1A' -%}
               {%- when 'grey' -%}{%- assign pc_colour_hex = '#737373' -%}
               {%- when 'gold' -%}{%- assign pc_colour_hex = '#EDE7DE' -%}
