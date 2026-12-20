@@ -56,7 +56,7 @@
                 <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="281" height="282" loading="lazy">
               {%- endif -%}
             </a>
-            <button type="button" class="sp-rel__wish" aria-label="{{ 'general.wishlist' | t }}"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 3.6a5.5 5.5 0 00-7.8 0L12 4.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 20l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
+            <button type="button" class="sp-rel__wish" data-wish-handle="{{ product.handle }}" aria-label="{{ 'general.wishlist' | t }}"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 3.6a5.5 5.5 0 00-7.8 0L12 4.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 20l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></button>
             <form class="sp-rel__add" method="post" action="{{ routes.cart_add_url }}">
               <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
               <button type="submit" class="sp-rel__addbtn" aria-label="Add to cart" {% unless product.available %}disabled{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -101,9 +101,6 @@
 (function(){
   var root=document.getElementById('sp-rel-{{ section.id }}');
   if(!root) return;
-  root.querySelectorAll('.sp-rel__wish').forEach(function(b){
-    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();b.classList.toggle('is-active');});
-  });
   root.querySelectorAll('.sp-rel__add').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
