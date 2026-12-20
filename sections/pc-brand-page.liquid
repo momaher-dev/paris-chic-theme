@@ -84,6 +84,7 @@
     .pc-brand__chips{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:24px}
     .pc-brand__chip{padding:8px 16px;border:1px solid #DDD8D0;border-radius:999px;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#0A1128}
     .pc-brand__products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+    .pc-brand__item[hidden]{display:none}
     .pc-brand__more{padding-block:64px}
     .pc-brand__more-head{display:flex;align-items:center;justify-content:space-between;margin-block-end:24px}
     .pc-brand__more-head h2{margin:0;font-family:var(--font-heading-family);font-size:3.2rem}
@@ -151,13 +152,18 @@
         <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.colour' | t }}</button>
         <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.price' | t }}</button>
       </div>
-      {%- comment -%}Show the full designer catalog; the old 8-item limit + ?page=2 link reloaded the same 8 cards.{%- endcomment -%}
+      {%- comment -%}Render all products but hide items 9+; one click reveals them without a page reload.{%- endcomment -%}
       {%- paginate collection.products by 250 -%}
-      <div class="pc-brand__products">
+      <div class="pc-brand__products" id="pc-brand-products-{{ section.id }}">
         {%- for product in collection.products -%}
-          {% render 'pc-collection-card', product: product %}
+          <div class="pc-brand__item"{% if forloop.index > 8 %} data-brand-extra hidden{% endif %}>
+            {% render 'pc-collection-card', product: product %}
+          </div>
         {%- endfor -%}
       </div>
+      {%- if collection.products_count > 8 -%}
+        <button type="button" class="pc-brand__load" data-brand-load>{{ 'sections.parischic_collection.load_more' | t }}</button>
+      {%- endif -%}
       {%- endpaginate -%}
 
       <div class="pc-brand__more">
@@ -177,5 +183,10 @@
   <script>
     var s=document.querySelector('[data-pc-brand-sort]');
     if(s)s.addEventListener('change',function(){var u=new URL(window.location.href);u.searchParams.set('sort_by',s.value);window.location.href=u.toString();});
+    var load=document.querySelector('[data-brand-load]');
+    if(load)load.addEventListener('click',function(){
+      document.querySelectorAll('[data-brand-extra]').forEach(function(el){el.hidden=false;});
+      load.hidden=true;
+    });
   </script>
 {%- endif -%}
