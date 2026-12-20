@@ -330,12 +330,9 @@ document.addEventListener('click', function(e) {
                 -%}
               </a>
             {%- endif -%}
-            <div class="header-lang-bar">
-              {%- if request.locale.iso_code contains 'ar' -%}
-                <a href="/" class="header-lang-bar__link is-active" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-              {%- else -%}
-                <a href="/ar-ae" class="header-lang-bar__link is-active" hreflang="ar" lang="ar" aria-label="Switch to Arabic">AR</a>
-              {%- endif -%}
+            <div class="header-lang-bar header-lang-bar--drawer">
+              <a href="/en-ae" class="header-lang-bar__link{% unless request.locale.iso_code contains 'ar' %} is-active{% endunless %}" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+              <a href="/ar-ae" class="header-lang-bar__link{% if request.locale.iso_code contains 'ar' %} is-active{% endif %}" hreflang="ar" lang="ar" aria-label="Switch to Arabic">AR</a>
             </div>
             <ul class="list list-social list-unstyled" role="list">
               {%- if settings.social_twitter_link != blank -%}
