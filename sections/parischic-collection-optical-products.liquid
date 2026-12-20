@@ -733,7 +733,7 @@
       {%- assign pc_colour_str = '' -%}
       {%- assign pc_material_str = '' -%}
       {%- assign pc_size_str = '' -%}
-      {%- for pc_p in collection.all_products -%}
+      {%- for pc_p in collection.products -%}
         {%- assign pc_v = pc_p.vendor | strip -%}
         {%- assign pc_vkey = pc_v | downcase | remove: ' ' -%}
         {%- case pc_vkey -%}
