@@ -739,22 +739,27 @@
       </button>
     </div>
     <div class="pc-filter-drawer__body">
-      {%- assign pc_vendors = '' | split: ',' -%}
-      {%- assign pc_shapes = '' | split: ',' -%}
-      {%- assign pc_colours = '' | split: ',' -%}
-      {%- assign pc_materials = '' | split: ',' -%}
-      {%- assign pc_sizes = '' | split: ',' -%}
+      {%- assign pc_vendor_str = '' -%}
+      {%- assign pc_shape_str = '' -%}
+      {%- assign pc_colour_str = '' -%}
+      {%- assign pc_material_str = '' -%}
+      {%- assign pc_size_str = '' -%}
       {%- for pc_p in collection.products -%}
         {%- assign pc_v = pc_p.vendor | strip -%}
-        {%- if pc_v != blank -%}{%- assign pc_vendors = pc_vendors | concat: pc_v | uniq -%}{%- endif -%}
+        {%- if pc_v != blank -%}{%- assign pc_vendor_str = pc_vendor_str | append: pc_v | append: ',' -%}{%- endif -%}
         {%- for pc_t in pc_p.tags -%}
           {%- assign pc_tn = pc_t | strip | downcase -%}
-          {%- if pc_tn contains 'round' or pc_tn contains 'square' or pc_tn contains 'cat-eye' or pc_tn contains 'aviator' or pc_tn contains 'oval' or pc_tn contains 'rectangle' -%}{%- assign pc_shapes = pc_shapes | concat: pc_t | uniq -%}{%- endif -%}
-          {%- if pc_tn == 'black' or pc_tn == 'grey' or pc_tn == 'gold' or pc_tn == 'brown' or pc_tn == 'silver' or pc_tn == 'multicolor' -%}{%- assign pc_colours = pc_colours | concat: pc_t | uniq -%}{%- endif -%}
-          {%- if pc_tn == 'acetate' or pc_tn == 'metal' -%}{%- assign pc_materials = pc_materials | concat: pc_t | uniq -%}{%- endif -%}
-          {%- if pc_tn == 'narrow' or pc_tn == 'medium' or pc_tn == 'wide' -%}{%- assign pc_sizes = pc_sizes | concat: pc_t | uniq -%}{%- endif -%}
+          {%- if pc_tn contains 'round' or pc_tn contains 'square' or pc_tn contains 'cat-eye' or pc_tn contains 'aviator' or pc_tn contains 'oval' or pc_tn contains 'rectangle' -%}{%- assign pc_shape_str = pc_shape_str | append: pc_t | strip | append: ',' -%}{%- endif -%}
+          {%- if pc_tn == 'black' or pc_tn == 'grey' or pc_tn == 'gold' or pc_tn == 'brown' or pc_tn == 'silver' or pc_tn == 'multicolor' -%}{%- assign pc_colour_str = pc_colour_str | append: pc_t | strip | append: ',' -%}{%- endif -%}
+          {%- if pc_tn == 'acetate' or pc_tn == 'metal' -%}{%- assign pc_material_str = pc_material_str | append: pc_t | strip | append: ',' -%}{%- endif -%}
+          {%- if pc_tn == 'narrow' or pc_tn == 'medium' or pc_tn == 'wide' -%}{%- assign pc_size_str = pc_size_str | append: pc_t | strip | append: ',' -%}{%- endif -%}
         {%- endfor -%}
       {%- endfor -%}
+      {%- assign pc_vendors = pc_vendor_str | split: ',' | uniq -%}
+      {%- assign pc_shapes = pc_shape_str | split: ',' | uniq -%}
+      {%- assign pc_colours = pc_colour_str | split: ',' | uniq -%}
+      {%- assign pc_materials = pc_material_str | split: ',' | uniq -%}
+      {%- assign pc_sizes = pc_size_str | split: ',' | uniq -%}
       {%- if pc_vendors.size > 1 -%}
       <details class="pc-filter-group" open>
         <summary>{{ 'sections.parischic_collection.filter_designer' | t }}{{ chevron }}</summary>
