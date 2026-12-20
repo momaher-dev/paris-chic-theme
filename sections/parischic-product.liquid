@@ -152,7 +152,7 @@
 <section id="sp-pdp-{{ section.id }}" class="sp-pdp">
   <div class="sp-pdp__wrap">
     <nav class="sp-pdp__crumb">
-      <a href="{{ routes.root_url }}">{{ 'sections.parischic_product.home' | t }}</a>
+      <a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}">{{ 'sections.parischic_product.home' | t }}</a>
       {%- if collection -%}
         / <a href="{{ collection.url }}">{{ collection.title }}</a>
       {%- endif -%}
@@ -328,7 +328,7 @@
           <p>{{ 'sections.parischic_product.shipping_intro' | t }}</p>
           <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h13v13H1zM14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg><div><h3>{{ 'sections.parischic_product.delivery_title' | t }}</h3><p>{{ 'sections.parischic_product.delivery_text' | t }}</p></div></div>
           <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v10H3z"/><path d="M3 7l9 6 9-6"/></svg><div><h3>{{ 'sections.parischic_product.returns_title' | t }}</h3><p>{{ 'sections.parischic_product.returns_text' | t }}</p></div></div>
-          <p><a href="{{ routes.root_url }}pages/refund-return-policy" style="font-size:14px;font-weight:600;text-decoration:underline;color:#0A1128">{{ 'sections.parischic_product.returns_link' | t }}</a></p>
+          <p><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/refund-return-policy" style="font-size:14px;font-weight:600;text-decoration:underline;color:#0A1128">{{ 'sections.parischic_product.returns_link' | t }}</a></p>
           <div class="sp-pdp__block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><div><h3>{{ 'sections.parischic_product.warranty_title' | t }}</h3><p>{{ 'sections.parischic_product.warranty_text' | t }}</p></div></div>
         </div>
       </div>
@@ -347,7 +347,7 @@
               </div>
               <p class="sp-pdp__revtext">{{ 'sections.parischic_product.reviews_summary' | t }}</p>
             </div>
-            <a class="sp-pdp__revwrite" href="{{ routes.root_url }}pages/contact">{{ 'sections.parischic_product.reviews_write' | t }}</a>
+            <a class="sp-pdp__revwrite" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">{{ 'sections.parischic_product.reviews_write' | t }}</a>
           </div>
           <div class="sp-pdp__revgrid">
             {%- for n in (1..3) -%}

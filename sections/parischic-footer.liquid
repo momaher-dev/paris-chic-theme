@@ -48,7 +48,7 @@
   <div class="footer-parischic__inner">
     <div class="footer-parischic__grid">
       <div class="footer-parischic__brand">
-        <a href="{{ routes.root_url }}"><img class="footer-parischic__logo" src="{{ 'logo.avif' | asset_url }}" alt="{{ shop.name }}" width="210" height="74" loading="lazy"></a>
+        <a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}"><img class="footer-parischic__logo" src="{{ 'logo.avif' | asset_url }}" alt="{{ shop.name }}" width="210" height="74" loading="lazy"></a>
         <div class="footer-parischic__contact">
           <p>{{ 'sections.parischic_footer.contact_whatsapp' | t }}</p>
           <p><a href="tel:+971543101985" dir="ltr" lang="en">+971 54 310 1985</a></p>
@@ -60,31 +60,31 @@
       <div class="footer-parischic__group">
         <h3>{{ 'sections.parischic_footer.top_categories' | t }}</h3>
         <ul>
-          <li><a href="{{ routes.root_url }}collections/designers">{{ 'sections.parischic_footer.link_designers' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}collections/optical-frames">{{ 'sections.parischic_footer.link_eyeglasses' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}collections/sunglasses">{{ 'sections.parischic_footer.link_sunglasses' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}collections/optical-frames?view=optical">{{ 'sections.parischic_footer.link_new_arrivals' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}collections/all">{{ 'sections.parischic_footer.link_our_picks' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}collections/designers">{{ 'sections.parischic_footer.link_designers' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}collections/optical-frames">{{ 'sections.parischic_footer.link_eyeglasses' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}collections/sunglasses">{{ 'sections.parischic_footer.link_sunglasses' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}collections/optical-frames?view=optical">{{ 'sections.parischic_footer.link_new_arrivals' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}collections/all">{{ 'sections.parischic_footer.link_our_picks' | t }}</a></li>
         </ul>
       </div>
 
       <div class="footer-parischic__group">
         <h3>{{ 'sections.parischic_footer.customer_care' | t }}</h3>
         <ul>
-          <li><a href="{{ routes.root_url }}pages/shipping-policy">{{ 'sections.parischic_footer.link_shipping' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/refund-return-policy">{{ 'sections.parischic_footer.link_refund' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/privacy-policy">{{ 'sections.parischic_footer.link_privacy' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/faq">{{ 'sections.parischic_footer.link_faq' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/shipping-policy">{{ 'sections.parischic_footer.link_shipping' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/refund-return-policy">{{ 'sections.parischic_footer.link_refund' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/privacy-policy">{{ 'sections.parischic_footer.link_privacy' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/faq">{{ 'sections.parischic_footer.link_faq' | t }}</a></li>
         </ul>
       </div>
 
       <div class="footer-parischic__group">
         <h3>{{ 'sections.parischic_footer.about_heading' | t }}</h3>
         <ul>
-          <li><a href="{{ routes.root_url }}pages/about-paris-chic">{{ 'sections.parischic_footer.link_about_us' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/refund-return-policy">{{ 'sections.parischic_footer.link_refund' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/contact">{{ 'sections.parischic_footer.link_contact' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}blogs/news">{{ 'sections.parischic_footer.link_blog' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/about-paris-chic">{{ 'sections.parischic_footer.link_about_us' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/refund-return-policy">{{ 'sections.parischic_footer.link_refund' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">{{ 'sections.parischic_footer.link_contact' | t }}</a></li>
+          <li><a href="{{ routes.root_url | append: '/' | replace: '//', '/' }}blogs/news">{{ 'sections.parischic_footer.link_blog' | t }}</a></li>
         </ul>
       </div>
 
