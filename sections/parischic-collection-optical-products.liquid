@@ -1362,6 +1362,10 @@
       }
     });
 
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 750 && !drawer.hidden) close();
+    });
+
     document.addEventListener('input', function (e) {
       if (e.target.id === 'pc-side-range' || e.target.id === 'pc-filter-range') {
         var maxInput = document.querySelector(e.target.id === 'pc-side-range' ? '#pc-side-max' : '#pc-filter-max');
