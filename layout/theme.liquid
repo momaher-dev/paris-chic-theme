@@ -605,7 +605,11 @@
       tabindex="-1"
       data-template="{{ template.name }}"
     >
-      {{ content_for_layout }}
+      {%- if template.name == 'page' and page.handle == 'wishlist' -%}
+        {%- render 'pc-wishlist' -%}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}
