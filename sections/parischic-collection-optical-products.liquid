@@ -871,6 +871,19 @@
       {%- assign pc_vendors = pc_vendor_str | split: ',' | uniq -%}
       {%- assign pc_shapes = pc_shape_str | split: ',' | uniq -%}
       {%- assign pc_colours = pc_colour_str | split: ',' | uniq -%}
+      {%- assign pc_d_colours = '' -%}
+      {%- for pc_c in pc_colours -%}
+        {%- if pc_c != blank -%}
+          {%- assign pc_c_key = pc_c | downcase -%}
+          {%- case pc_c_key -%}
+            {%- when 'gray' -%}{%- assign pc_c_key = 'grey' -%}
+            {%- when 'black','brown','gold','grey','silver','multicolor' -%}{%- assign pc_c_key = pc_c_key -%}
+            {%- else -%}{%- assign pc_c_key = '' -%}
+          {%- endcase -%}
+          {%- if pc_c_key != blank -%}{%- assign pc_d_colours = pc_d_colours | append: pc_c_key | append: ',' -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign pc_d_colours = pc_d_colours | split: ',' | uniq -%}
       {%- assign pc_materials = pc_material_str | split: ',' | uniq -%}
       {%- assign pc_sizes = pc_size_str | split: ',' | uniq -%}
 
@@ -973,19 +986,7 @@
   <div class="pc-col-body">
 
     <aside class="pc-filter-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
-      {%- assign pc_d_colours = '' -%}
-      {%- for pc_c in pc_colours -%}
-        {%- if pc_c != blank -%}
-          {%- assign pc_c_key = pc_c | downcase -%}
-          {%- case pc_c_key -%}
-            {%- when 'gray' -%}{%- assign pc_c_key = 'grey' -%}
-            {%- when 'black','brown','gold','grey','silver','multicolor' -%}{%- assign pc_c_key = pc_c_key -%}
-            {%- else -%}{%- assign pc_c_key = '' -%}
-          {%- endcase -%}
-          {%- if pc_c_key != blank -%}{%- assign pc_d_colours = pc_d_colours | append: pc_c_key | append: ',' -%}{%- endif -%}
-        {%- endif -%}
-      {%- endfor -%}
-      {%- assign pc_d_colours = pc_d_colours | split: ',' | uniq -%}
+
       {%- if pc_vendors.size > 1 -%}
       <details class="pc-filter-group" open><summary>Designer<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
         <div class="pc-filter-group__content">
