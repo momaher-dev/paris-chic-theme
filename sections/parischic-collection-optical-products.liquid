@@ -585,6 +585,8 @@
         width: 28px; height: 28px; border-radius: 50%; border: 1px solid #DDD8D0; cursor: pointer;
       }
       .pc-filter-swatch.is-active { outline: 2px solid #A4161A; outline-offset: 2px; }
+      .pc-filter-price-range { padding: 12px 0 4px; }
+      .pc-filter-price-range input { width: 100%; accent-color: #A4161A; }
       .pc-filter-price { display: flex; gap: 16px; }
       .pc-filter-price label { flex: 1; font-size: 12px; color: #43485C; display: flex; flex-direction: column; gap: 4px; }
       .pc-filter-price input {
@@ -904,7 +906,17 @@
                   {%- for pc_value in pc_filter.values -%}{%- if pc_value.label == pc_s -%}{%- assign pc_shape_value = pc_value.value -%}{%- endif -%}{%- endfor -%}
                 {%- endif -%}
               {%- endfor -%}
-              {%- if pc_shape_value != blank -%}<a class="pc-filter-tile" href="{{ collection.url }}?{{ pc_shape_param }}={{ pc_shape_value | url_encode }}">{{ pc_s | escape }}</a>{%- else -%}<button type="button" class="pc-filter-tile" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_s | escape }}</button>{%- endif -%}
+              {%- assign pc_shape_icon = '' -%}
+              {%- assign pc_shape_key = pc_s | downcase -%}
+              {%- case pc_shape_key -%}
+                {%- when 'round' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5"/><circle cx="22" cy="8" r="5"/><path d="M13 8h4"/></svg>' -%}
+                {%- when 'square' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="11" height="10" rx="2"/><rect x="17" y="3" width="11" height="10" rx="2"/><path d="M13 8h4"/></svg>' -%}
+                {%- when 'cat-eye' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11c3-7 8-8 11-3 3-5 8-4 11 3"/><path d="M14 8h2"/></svg>' -%}
+                {%- when 'aviator' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11h26M5 11c1-5 6-6 8-1M25 11c-1-5-6-6-8-1"/><path d="M13 8h4"/></svg>' -%}
+                {%- when 'oval' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="8" rx="5" ry="4"/><ellipse cx="22" cy="8" rx="5" ry="4"/><path d="M13 8h4"/></svg>' -%}
+                {%- when 'rectangle' -%}{%- assign pc_shape_icon = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="9" height="6" rx="1"/><rect x="18" y="5" width="9" height="6" rx="1"/><path d="M12 8h6"/></svg>' -%}
+              {%- endcase -%}
+              {%- if pc_shape_value != blank -%}<a class="pc-filter-tile" href="{{ collection.url }}?{{ pc_shape_param }}={{ pc_shape_value | url_encode }}">{{ pc_shape_icon }}{{ pc_s | escape }}</a>{%- else -%}<button type="button" class="pc-filter-tile" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_shape_icon }}{{ pc_s | escape }}</button>{%- endif -%}
             {%- endif -%}
           {%- endfor -%}
         </div></div>
@@ -914,19 +926,18 @@
       <details class="pc-filter-group" open>
         <summary>{{ 'sections.parischic_collection.filter_colour' | t }}{{ chevron }}</summary>
         <div class="pc-filter-group__content"><div class="pc-filter-swatches">
-          {%- for pc_c in pc_colours -%}
+          {%- for pc_c in pc_d_colours -%}{%- if pc_c != blank -%}
             {%- assign pc_colour_hex = '#6E6E6E' -%}
-            {%- assign pc_colour_key = pc_c | downcase -%}
-            {%- case pc_colour_key -%}
+            {%- case pc_c -%}
               {%- when 'black' -%}{%- assign pc_colour_hex = '#1A1A1A' -%}
-              {%- when 'grey' -%}{%- assign pc_colour_hex = '#737373' -%}
+              {%- when 'brown' -%}{%- assign pc_colour_hex = '#8B6F47' -%}
               {%- when 'gold' -%}{%- assign pc_colour_hex = '#EDE7DE' -%}
-              {%- when 'brown' -%}{%- assign pc_colour_hex = '#404040' -%}
+              {%- when 'grey' -%}{%- assign pc_colour_hex = '#737373' -%}
               {%- when 'silver' -%}{%- assign pc_colour_hex = '#B3B3B3' -%}
-              {%- when 'multicolor' -%}{%- assign pc_colour_hex = '#8B6F47' -%}
+              {%- when 'multicolor' -%}{%- assign pc_colour_hex = 'linear-gradient(90deg,#1A1A1A 0 25%,#A4161A 25% 50%,#EDE7DE 50% 75%,#737373 75%)' -%}
             {%- endcase -%}
-            <button type="button" class="pc-filter-swatch" data-pc-filter="tags" data-value="{{ pc_c | escape }}" style="background:{{ pc_colour_hex }}" aria-label="{{ pc_c | escape }}"></button>
-          {%- endfor -%}
+            <button type="button" class="pc-filter-swatch" data-pc-filter="tags" data-value="{{ pc_c | escape }}" style="background:{{ pc_colour_hex }}" aria-label="{{ pc_c | capitalize }}"></button>
+          {%- endif -%}{%- endfor -%}
         </div></div>
       </details>
       {%- endif -%}
@@ -948,7 +959,7 @@
       {%- endif -%}
       <details class="pc-filter-group" open>
         <summary>{{ 'sections.parischic_collection.price' | t }}{{ chevron }}</summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-price">
+        <div class="pc-filter-group__content"><div class="pc-filter-price-range"><input type="range" id="pc-filter-range" min="0" max="5000" value="5000"></div><div class="pc-filter-price">
           <label>{{ 'sections.parischic_collection.price_min' | t }}<input type="number" id="pc-filter-min" placeholder="0"></label>
           <label>{{ 'sections.parischic_collection.price_max' | t }}<input type="number" id="pc-filter-max" placeholder="5000"></label>
         </div></div>
@@ -1352,8 +1363,8 @@
     });
 
     document.addEventListener('input', function (e) {
-      if (e.target.id === 'pc-side-range') {
-        var maxInput = document.querySelector('#pc-side-max');
+      if (e.target.id === 'pc-side-range' || e.target.id === 'pc-filter-range') {
+        var maxInput = document.querySelector(e.target.id === 'pc-side-range' ? '#pc-side-max' : '#pc-filter-max');
         if (maxInput) maxInput.value = e.target.value;
         apply();
       }
