@@ -74,6 +74,10 @@
   .pc-filter-price { display: flex; gap: 16px; }
   .pc-filter-price label { flex: 1; font-size: 12px; color: #43485C; display: flex; flex-direction: column; gap: 4px; }
   .pc-filter-price input { height: 48px; padding: 12px; border: 1px solid #0A1128; border-radius: 2px; background: #F8F5F2; font-family: var(--font-body-family); font-size: 14px; color: #0A1128; }
+  .pc-filter-check { width: 16px; height: 16px; border: 1px solid #0A1128; border-radius: 2px; flex: 0 0 auto; background: #FFFFFF; }
+  .pc-filter-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #DDD8D0; flex: 0 0 auto; }
+  .pc-filter-price-range { padding: 12px 0 4px; }
+  .pc-filter-price-range input { width: 100%; accent-color: #A4161A; }
   .pc-col-sidebar .facets-container {
     display: block;
     padding: 0;
@@ -959,11 +963,29 @@
   <div class="pc-col-body">
 
     <aside class="pc-filter-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
+      {%- assign pc_d_colours = '' -%}
+      {%- for pc_c in pc_colours -%}
+        {%- if pc_c != blank -%}
+          {%- assign pc_c_key = pc_c | downcase -%}
+          {%- case pc_c_key -%}
+            {%- when 'gray' -%}{%- assign pc_c_key = 'grey' -%}
+            {%- when 'black','brown','gold','grey','silver','multicolor' -%}{%- assign pc_c_key = pc_c_key -%}
+            {%- else -%}{%- assign pc_c_key = '' -%}
+          {%- endcase -%}
+          {%- if pc_c_key != blank -%}{%- assign pc_d_colours = pc_d_colours | append: pc_c_key | append: ',' -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign pc_d_colours = pc_d_colours | split: ',' | uniq -%}
       {%- if pc_vendors.size > 1 -%}
       <details class="pc-filter-group" open><summary>Designer<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-chips">
-          {%- for pc_v in pc_vendors -%}{%- if pc_v != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="vendor" data-value="{{ pc_v | escape }}">{{ pc_v | escape }}</button>{%- endif -%}{%- endfor -%}
-        </div></div>
+        <div class="pc-filter-group__content">
+          {%- for pc_v in pc_vendors -%}{%- if pc_v != blank -%}
+            {%- assign pc_v_count = 0 -%}
+            {%- assign pc_v_key = pc_v | downcase | remove: ' ' -%}
+            {%- for pc_p2 in collection.products -%}{%- assign pc_v2 = pc_p2.vendor | downcase | remove: ' ' -%}{%- if pc_v2 == pc_v_key -%}{%- assign pc_v_count = pc_v_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+            <label class="pc-filter-row"><input type="checkbox" data-pc-filter="vendor" data-value="{{ pc_v | escape }}"><span>{{ pc_v | escape }}</span><span class="pc-filter-count">({{ pc_v_count }})</span></label>
+          {%- endif -%}{%- endfor -%}
+        </div>
       </details>
       {%- endif -%}
       {%- if pc_shapes.size > 0 -%}
@@ -977,34 +999,46 @@
         </div>
       </details>
       {%- endif -%}
-      {%- if pc_colours.size > 0 -%}
+      {%- if pc_d_colours.size > 0 -%}
       <details class="pc-filter-group" open><summary>Colour<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-chips">
-          {%- for pc_c in pc_colours -%}{%- if pc_c != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_c | escape }}">{{ pc_c | escape }}</button>{%- endif -%}{%- endfor -%}
-        </div></div>
+        <div class="pc-filter-group__content">
+          {%- for pc_c in pc_d_colours -%}{%- if pc_c != blank -%}
+            {%- assign pc_colour_hex = '#6E6E6E' -%}
+            {%- case pc_c -%}
+              {%- when 'black' -%}{%- assign pc_colour_hex = '#1A1A1A' -%}
+              {%- when 'brown' -%}{%- assign pc_colour_hex = '#8B6F47' -%}
+              {%- when 'gold' -%}{%- assign pc_colour_hex = '#EDE7DE' -%}
+              {%- when 'grey' -%}{%- assign pc_colour_hex = '#737373' -%}
+              {%- when 'silver' -%}{%- assign pc_colour_hex = '#B3B3B3' -%}
+              {%- when 'multicolor' -%}{%- assign pc_colour_hex = 'linear-gradient(90deg,#1A1A1A 0 25%,#A4161A 25% 50%,#EDE7DE 50% 75%,#737373 75%)' -%}
+            {%- endcase -%}
+            <label class="pc-filter-row"><input type="checkbox" data-pc-filter="tags" data-value="{{ pc_c | escape }}"><span class="pc-filter-swatch" style="background:{{ pc_colour_hex }}"></span><span>{{ pc_c | capitalize }}</span></label>
+          {%- endif -%}{%- endfor -%}
+        </div>
       </details>
       {%- endif -%}
       {%- if pc_materials.size > 0 -%}
       <details class="pc-filter-group" open><summary>Material<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-chips">
-          {%- for pc_m in pc_materials -%}{%- if pc_m != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_m | escape }}">{{ pc_m | escape }}</button>{%- endif -%}{%- endfor -%}
-        </div></div>
+        <div class="pc-filter-group__content">
+          {%- for pc_m in pc_materials -%}{%- if pc_m != blank -%}<label class="pc-filter-row"><input type="checkbox" data-pc-filter="tags" data-value="{{ pc_m | escape }}"><span>{{ pc_m | escape }}</span></label>{%- endif -%}{%- endfor -%}
+        </div>
       </details>
       {%- endif -%}
       {%- if pc_sizes.size > 0 -%}
       <details class="pc-filter-group" open><summary>Size<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-chips">
-          {%- for pc_s in pc_sizes -%}{%- if pc_s != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_s | escape }}</button>{%- endif -%}{%- endfor -%}
-        </div></div>
+        <div class="pc-filter-group__content">
+          {%- for pc_s in pc_sizes -%}{%- if pc_s != blank -%}<label class="pc-filter-row"><input type="checkbox" data-pc-filter="tags" data-value="{{ pc_s | escape }}"><span>{{ pc_s | escape }}</span></label>{%- endif -%}{%- endfor -%}
+        </div>
       </details>
       {%- endif -%}
       <details class="pc-filter-group" open><summary>Price<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-        <div class="pc-filter-group__content"><div class="pc-filter-price">
+        <div class="pc-filter-group__content"><div class="pc-filter-price-range"><input type="range" id="pc-side-range" min="0" max="5000" value="5000"></div><div class="pc-filter-price">
           <label>Min<input type="number" id="pc-side-min" placeholder="0"></label>
           <label>Max<input type="number" id="pc-side-max" placeholder="5000"></label>
         </div></div>
       </details>
     </aside>
+
     <aside class="pc-col-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
       {%- render 'facets',
         results: collection,
@@ -1318,6 +1352,11 @@
     });
 
     document.addEventListener('input', function (e) {
+      if (e.target.id === 'pc-side-range') {
+        var maxInput = document.querySelector('#pc-side-max');
+        if (maxInput) maxInput.value = e.target.value;
+        apply();
+      }
       if (e.target.id === 'pc-side-min' || e.target.id === 'pc-side-max') apply();
     });
 
