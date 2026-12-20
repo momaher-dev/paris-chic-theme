@@ -744,8 +744,16 @@
       {%- assign pc_colour_str = '' -%}
       {%- assign pc_material_str = '' -%}
       {%- assign pc_size_str = '' -%}
-      {%- for pc_p in collection.products -%}
+      {%- for pc_p in collection.all_products -%}
         {%- assign pc_v = pc_p.vendor | strip -%}
+        {%- assign pc_vkey = pc_v | downcase | remove: ' ' -%}
+        {%- case pc_vkey -%}
+          {%- when 'lepetitlunetier' -%}{%- assign pc_v = 'Le Petit Lunetier' -%}
+          {%- when 'bali','baliparis' -%}{%- assign pc_v = 'BALI' -%}
+          {%- when 'izipizi' -%}{%- assign pc_v = 'IZIPIZI' -%}
+          {%- when 'lesca' -%}{%- assign pc_v = 'LESCA' -%}
+          {%- when 'anneetvalentin','annevalentin' -%}{%- assign pc_v = 'Anne et Valentin' -%}
+        {%- endcase -%}
         {%- if pc_v != blank -%}{%- assign pc_vendor_str = pc_vendor_str | append: pc_v | append: ',' -%}{%- endif -%}
         {%- for pc_t in pc_p.tags -%}
           {%- assign pc_tn = pc_t | strip | downcase -%}
@@ -1151,7 +1159,8 @@
         var vendor = ((card && card.dataset.vendor) || '').toLowerCase();
         var tags = ((card && card.dataset.tags) || '').toLowerCase();
         var price = Number(card && card.dataset.price ? card.dataset.price : 0);
-        var okV = !vendors.length || vendors.some(function (v) { return vendor.indexOf(v.toLowerCase()) !== -1; });
+        var vendorKey = vendor.replace(/[^a-z0-9]/g, '');
+        var okV = !vendors.length || vendors.some(function (v) { return vendorKey.indexOf(v.toLowerCase().replace(/[^a-z0-9]/g, '')) !== -1; });
         var okT = !terms.length || terms.some(function (t) { return tags.indexOf(t.toLowerCase()) !== -1; });
         var okP = (!min || price >= min) && (!max || price <= max);
         li.hidden = !(okV && okT && okP);
