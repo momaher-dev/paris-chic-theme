@@ -48,6 +48,7 @@
       {%- assign current_id = product.id -%}
       {%- for product in coll.products -%}
         {%- if product.id == current_id -%}{%- continue -%}{%- endif -%}
+        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
         {%- assign shown = shown | plus: 1 -%}
         <li class="sp-rel__item">
           <div class="sp-rel__photo">
