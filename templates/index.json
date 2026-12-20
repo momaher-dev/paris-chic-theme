@@ -177,6 +177,10 @@
     "parischic-chic-club": {
       "type": "parischic-chic-club",
       "settings": {}
+    },
+    "pc-chic-popup": {
+      "type": "pc-chic-popup",
+      "settings": {}
     }
   },
   "order": [
@@ -186,6 +190,7 @@
     "parischic-new-arrivals",
     "parischic-confidence",
     "parischic-why-us",
-    "parischic-chic-club"
+    "parischic-chic-club",
+    "pc-chic-popup"
   ]
 }
