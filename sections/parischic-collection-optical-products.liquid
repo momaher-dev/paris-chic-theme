@@ -979,7 +979,7 @@
     </div>
     <div class="pc-filter-drawer__bottom">
       <button type="button" class="pc-filter-drawer__clear" data-pc-filter-clear>{{ 'sections.parischic_collection.clear_all' | t }}</button>
-      <button type="button" class="pc-filter-drawer__apply" data-pc-filter-apply>{{ 'sections.parischic_collection.show_frames' | t: count: collection.products_count }}</button>
+      <button type="button" class="pc-filter-drawer__apply" data-pc-filter-apply data-show-template="{{ 'sections.parischic_collection.show_frames' | t: count: 'COUNT' }}">{{ 'sections.parischic_collection.show_frames' | t: count: collection.products_count }}</button>
     </div>
   </div>
 </div>
@@ -1137,7 +1137,7 @@
           </ul>
         </div>
         <div class="pc-col-loadmore">
-          <span class="pc-col-loadmore__count">{{ 'sections.parischic_collection.showing' | t: shown: collection.products.size, total: collection.products_count }}</span>
+          <span class="pc-col-loadmore__count" data-count-template="{{ 'sections.parischic_collection.showing' | t: shown: 'SHOWN', total: 'TOTAL' }}">{{ 'sections.parischic_collection.showing' | t: shown: collection.products.size, total: collection.products_count }}</span>
           {%- if paginate.next -%}
             <a class="pc-col-loadmore__button" href="{{ paginate.next.url }}">{{ 'sections.parischic_collection.load_more' | t }}</a>
           {%- endif -%}
@@ -1397,11 +1397,11 @@
         li.hidden = !(okV && okT && okP);
         if (!li.hidden) shown++;
       });
-      var applyBtn = drawer.querySelector('[data-pc-filter-apply]');
-      if (applyBtn) applyBtn.textContent = 'SHOW ' + shown + ' FRAMES';
-      var count = document.querySelector('.pc-col-loadmore__count');
       var totalCount = Number(document.querySelector('[data-total-count]')?.dataset.totalCount || total);
-      if (count) count.textContent = 'Showing ' + shown + ' of ' + totalCount;
+      var applyBtn = drawer.querySelector('[data-pc-filter-apply]');
+      if (applyBtn && applyBtn.dataset.showTemplate) applyBtn.textContent = applyBtn.dataset.showTemplate.replace('COUNT', shown);
+      var count = document.querySelector('.pc-col-loadmore__count');
+      if (count && count.dataset.countTemplate) count.textContent = count.dataset.countTemplate.replace('SHOWN', shown).replace('TOTAL', totalCount);
     }
   })();
 </script>
