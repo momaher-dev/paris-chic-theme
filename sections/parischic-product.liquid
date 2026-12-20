@@ -341,30 +341,10 @@
           <div class="sp-pdp__revhead">
             <div class="sp-pdp__revsum">
               <span class="sp-pdp__revlabel">{{ 'sections.parischic_product.reviews_label' | t }}</span>
-              <h3 class="sp-pdp__revtitle">{{ 'sections.parischic_product.reviews_title' | t }}</h3>
-              <div class="sp-pdp__stars" aria-hidden="true">
-                {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </div>
-              <p class="sp-pdp__revtext">{{ 'sections.parischic_product.reviews_summary' | t }}</p>
+              <h3 class="sp-pdp__revtitle">{{ 'sections.parischic_product.reviews_empty_title' | t }}</h3>
+              <p class="sp-pdp__revtext">{{ 'sections.parischic_product.reviews_empty_text' | t }}</p>
             </div>
             <a class="sp-pdp__revwrite" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/contact">{{ 'sections.parischic_product.reviews_write' | t }}</a>
-          </div>
-          <div class="sp-pdp__revgrid">
-            {%- for n in (1..3) -%}
-              {%- assign q = 'sections.parischic_product.review_' | append: n | append: '_quote' -%}
-              {%- assign nm = 'sections.parischic_product.review_' | append: n | append: '_name' -%}
-              {%- assign mt = 'sections.parischic_product.review_' | append: n | append: '_meta' -%}
-              <article class="sp-pdp__revcard">
-                <div class="sp-pdp__stars" aria-hidden="true">
-                  {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-                </div>
-                <p class="sp-pdp__revquote">{{ q | t }}</p>
-                <div class="sp-pdp__revmeta">
-                  <span class="sp-pdp__revname">{{ nm | t }}</span>
-                  <span class="sp-pdp__revsub">{{ mt | t }}</span>
-                </div>
-              </article>
-            {%- endfor -%}
           </div>
         </div>
       </div>
