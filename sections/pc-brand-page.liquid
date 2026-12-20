@@ -107,7 +107,10 @@
       .pc-brand__media{height:360px;aspect-ratio:auto}
       .pc-brand__body{height:auto}
       .pc-brand__title{font-size:3.2rem}
-      .pc-brand__products,.pc-brand__more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .pc-brand__products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .pc-brand__more-grid{display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+      .pc-brand__more-grid::-webkit-scrollbar{display:none}
+      .pc-brand__more-card{flex:0 0 150px;scroll-snap-align:start}
       .pc-brand__more-head h2{font-size:2rem}
       .pc-brand__more-card p{font-size:1.5rem}
       .pc-brand__load{width:100%;padding-inline:0;font-size:1.3rem}
