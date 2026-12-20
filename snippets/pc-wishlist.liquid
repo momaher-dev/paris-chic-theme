@@ -1,0 +1,136 @@
+{% comment %}Figma-style wishlist page, stored in localStorage{% endcomment %}
+<style>
+  .pc-wish{max-width:1200px;margin-inline:auto;padding:48px 24px 80px;min-height:50vh;color:#0A1128;font-family:var(--font-body-family)}
+  .pc-wish__title{margin:0 0 32px;font-family:var(--font-heading-family);font-size:3.2rem;line-height:1.2;font-weight:600}
+  .pc-wish__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .pc-wish-card{display:flex;flex-direction:column;gap:4px;position:relative}
+  .pc-wish-card__media{position:relative;aspect-ratio:282 / 360;background:#EFEAE4;border-radius:2px;overflow:hidden}
+  .pc-wish-card__media img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block;padding:12px;box-sizing:border-box}
+  .pc-wish-card__remove{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:32px;height:32px;border-radius:50%;border:1px solid #DDD8D0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#A4161A;font-size:1.8rem;line-height:1}
+  .pc-wish-card__brand{margin:8px 0 0;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#43485C}
+  .pc-wish-card__name{font-size:1.4rem;line-height:2.1rem;color:#0A1128;text-decoration:none}
+  .pc-wish-card__price{margin:0;font-size:1.4rem;font-weight:600;color:#0A1128}
+  .pc-wish-card__add{margin-block-start:8px;min-height:40px;border:1px solid #A4161A;border-radius:2px;background:#A4161A;color:#F8F5F2;font-family:inherit;font-size:1.2rem;font-weight:600;letter-spacing:.0857em;text-transform:uppercase;cursor:pointer}
+  .pc-wish-card__add:disabled{background:#DDD8D0;border-color:#DDD8D0;cursor:not-allowed}
+  .pc-wish__empty{padding-block:64px;text-align:center}
+  .pc-wish__empty h2{margin:0 0 8px;font-family:var(--font-heading-family);font-size:2.4rem;font-weight:600}
+  .pc-wish__empty p{margin:0 0 24px;color:#43485C}
+  .pc-wish__empty a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:24px;background:#A4161A;color:#F8F5F2;text-decoration:none;border-radius:2px;font-size:1.4rem;font-weight:600;text-transform:uppercase}
+  [hidden]{display:none!important}
+  @media screen and (max-width:749px){.pc-wish__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc-wish__title{font-size:2.4rem}}
+</style>
+
+<div class="pc-wish">
+  <h1 class="pc-wish__title">{{ 'sections.pc_wishlist.title' | t }}</h1>
+  <div id="pc-wish-grid" class="pc-wish__grid"></div>
+  <div id="pc-wish-empty" class="pc-wish__empty" hidden>
+    <h2>{{ 'sections.pc_wishlist.empty_title' | t }}</h2>
+    <p>{{ 'sections.pc_wishlist.empty_text' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}">{{ 'sections.pc_wishlist.explore' | t }}</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'pc_wishlist';
+    var grid = document.getElementById('pc-wish-grid');
+    var empty = document.getElementById('pc-wish-empty');
+    if (!grid || !empty) return;
+
+    var handles = [];
+    try { handles = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { handles = []; }
+
+    function money(cents) {
+      return 'AED ' + (parseFloat(cents) / 100).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(handles));
+    }
+
+    function remove(handle) {
+      handles = handles.filter(function (h) { return h !== handle; });
+      save();
+      render();
+    }
+
+    function addToCart(btn) {
+      btn.disabled = true;
+      fetch(window.Shopify.routes.root + 'cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: btn.dataset.variant, quantity: 1 })
+      }).then(function () { window.location.reload(); })
+        .catch(function () { btn.disabled = false; });
+    }
+
+    function card(product) {
+      var el = document.createElement('div');
+      el.className = 'pc-wish-card';
+
+      var media = document.createElement('div');
+      media.className = 'pc-wish-card__media';
+      if (product.featured_image) {
+        var img = document.createElement('img');
+        img.src = product.featured_image;
+        img.alt = product.title;
+        img.loading = 'lazy';
+        media.appendChild(img);
+      }
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'pc-wish-card__remove';
+      rm.setAttribute('aria-label', '{{ "sections.pc_wishlist.remove" | t }}');
+      rm.textContent = '×';
+      rm.addEventListener('click', function () { remove(product.handle); });
+      media.appendChild(rm);
+      el.appendChild(media);
+
+      var brand = document.createElement('p');
+      brand.className = 'pc-wish-card__brand';
+      brand.textContent = product.vendor || '';
+      el.appendChild(brand);
+
+      var name = document.createElement('a');
+      name.className = 'pc-wish-card__name';
+      name.href = window.Shopify.routes.root + 'products/' + product.handle;
+      name.textContent = product.title;
+      el.appendChild(name);
+
+      var price = document.createElement('p');
+      price.className = 'pc-wish-card__price';
+      price.textContent = money(product.price);
+      el.appendChild(price);
+
+      var variant = product.variants && product.variants.length ? product.variants[0] : null;
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'pc-wish-card__add';
+      add.textContent = variant && variant.available
+        ? {{ 'sections.pc_wishlist.add_to_cart' | t | json }}
+        : {{ 'products.product.sold_out' | t | json }};
+      add.disabled = !(variant && variant.available);
+      if (variant) add.dataset.variant = variant.id;
+      add.addEventListener('click', function () { addToCart(add); });
+      el.appendChild(add);
+      return el;
+    }
+
+    function render() {
+      grid.innerHTML = '';
+      empty.hidden = handles.length > 0;
+      if (!handles.length) return;
+      Promise.all(handles.map(function (handle) {
+        return fetch(window.Shopify.routes.root + 'products/' + handle + '.js')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      })).then(function (products) {
+        grid.innerHTML = '';
+        products.forEach(function (product) { if (product) grid.appendChild(card(product)); });
+        empty.hidden = grid.children.length > 0;
+      });
+    }
+
+    render();
+  })();
+</script>
