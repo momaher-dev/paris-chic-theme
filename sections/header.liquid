@@ -834,24 +834,25 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
-    {% endif %}
+    "@id": {{ request.origin | append: '/#organization' | json }},
+    "name": "Paris Chic",
+    "alternateName": {{ shop.name | json }},
+    "logo": {{ 'logo.avif' | asset_url | prepend: 'https:' | json }},
     "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
+      "https://www.instagram.com/parischic.official/",
+      "https://web.facebook.com/profile.php?id=61588605280767",
+      "https://www.tiktok.com/@parischic.boutique?lang=en"
     ],
-    "url": {{ request.origin | append: page.url | json }}
+    "url": {{ request.origin | json }},
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+971543101985",
+      "email": "support@parischic.ae",
+      "contactType": "customer service",
+      "availableLanguage": ["English", "Arabic"]
+    }
   }
 </script>
 
@@ -861,7 +862,7 @@
     {
       "@context": "http://schema.org",
       "@type": "WebSite",
-      "name": {{ shop.name | json }},
+      "name": "Paris Chic",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
