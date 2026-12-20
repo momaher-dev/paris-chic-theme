@@ -434,6 +434,26 @@
     }
     .pc-header-search input { display: none; }
     .header__icons { gap: 18px; flex: 0 0 auto; margin-left: auto; }
+    .header-lang-toggle {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 7px;
+      margin: 0;
+      border: 1px solid #DDD8D0;
+      border-radius: 999px;
+      background: none;
+      color: #0A1128;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-lang-toggle:hover { background: #EFEAE4; }
     .header__icon--wishlist { display: inline-flex; }
     .header__icon .svg-wrapper { width: 26px; height: 26px; }
     .header__icon--cart .svg-wrapper,
@@ -614,6 +634,15 @@
           </span>
         </a>
       {%- endif -%}
+
+      {%- comment -%}Mobile header: one button that switches to the other language{%- endcomment -%}
+      <a
+        href="{%- if request.locale.iso_code contains 'ar' -%}/en-ae{%- else -%}/ar-ae{%- endif -%}"
+        class="header-lang-bar__link header-lang-toggle"
+        hreflang="{%- if request.locale.iso_code contains 'ar' -%}en{%- else -%}ar{%- endif -%}"
+        lang="{%- if request.locale.iso_code contains 'ar' -%}en{%- else -%}ar{%- endif -%}"
+        aria-label="{%- if request.locale.iso_code contains 'ar' -%}Switch to English{%- else -%}Switch to Arabic{%- endif -%}"
+      >{%- if request.locale.iso_code contains 'ar' -%}EN{%- else -%}AR{%- endif -%}</a>
 
       <a href="{{ routes.root_url }}/pages/wishlist" class="header__icon header__icon--wishlist link focus-inset" aria-label="{{ 'general.wishlist' | t }}">
         <span class="svg-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
