@@ -760,7 +760,7 @@
       {%- assign pc_materials = pc_material_str | split: ',' | uniq -%}
       {%- assign pc_sizes = pc_size_str | split: ',' | uniq -%}
 
-{%- paginate collection.products by 12 -%}
+{%- paginate collection.products by 250 -%}
 
 <div class="pc-filter-drawer" id="pc-filter-drawer-{{ section.id }}" hidden>
   <div class="pc-filter-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
