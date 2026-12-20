@@ -121,6 +121,8 @@
     #sp-why-{{ section.id }} .sp-why__panel-inner { padding: 14px 0; align-items: flex-start; justify-content: flex-start; }
     #sp-why-{{ section.id }} .sp-why__plus { top: 50%; left: auto; right: 16px; transform: translateY(-50%); }
     #sp-why-{{ section.id }} .sp-why__panel.is-open { min-height: 420px; border-top: 0; background-position: right center; }
+    /* Card 2's subject is centered; the shared right-crop cuts the face off */
+    #sp-why-{{ section.id }} .sp-why__panel[data-panel="1"].is-open { background-position: center center; }
     #sp-why-{{ section.id }} .sp-why__panel.is-open::before { background: linear-gradient(0deg, rgba(248,245,242,0.97) 0%, rgba(248,245,242,0.7) 45%, rgba(248,245,242,0) 80%); }
     #sp-why-{{ section.id }} .sp-why__panel.is-open .sp-why__panel-inner { padding: 16px; justify-content: flex-end; }
     #sp-why-{{ section.id }} .sp-why__panel.is-open p { font-size: 14px; line-height: 21px; color: #43485C; }
