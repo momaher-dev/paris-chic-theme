@@ -413,6 +413,42 @@
 
     .pc-mock-filters { display: block !important; }
 
+  /* Figma desktop filter sidebar */
+  .pc-filter-sidebar { display: none; }
+  @media screen and (min-width: 750px) {
+    .pc-col-sidebar .facets-container,
+    .pc-col-sidebar .facets { display: none !important; }
+    .pc-filter-sidebar {
+      display: block;
+      width: 282px;
+      flex: 0 0 282px;
+    }
+    .pc-filter-sidebar .pc-filter-group { border: 0; border-bottom: 1px solid #DDD8D0; padding: 0; }
+    .pc-filter-sidebar .pc-filter-group:last-child { border-bottom: 0; }
+    .pc-filter-sidebar .pc-filter-group > summary {
+      padding: 14px 0;
+      font-family: var(--font-body-family);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #0A1128;
+    }
+    .pc-filter-sidebar .pc-filter-group__content { padding: 0 0 16px; }
+    .pc-filter-sidebar .pc-filter-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 0; font-family: var(--font-body-family); font-size: 14px; color: #0A1128;
+    }
+    .pc-filter-sidebar .pc-filter-row input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid #0A1128; border-radius: 2px; background: #FFFFFF; cursor: pointer; flex: 0 0 auto; }
+    .pc-filter-sidebar .pc-filter-row input:checked { background: #A4161A; border-color: #A4161A; }
+    .pc-filter-sidebar .pc-filter-count { margin-left: auto; font-size: 12px; color: #43485C; }
+    .pc-filter-sidebar a.pc-filter-row { text-decoration: none; }
+    .pc-filter-sidebar .pc-filter-chip { border-radius: 999px; }
+    .pc-filter-sidebar .pc-filter-tiles { grid-template-columns: repeat(3, 1fr); }
+    .pc-filter-sidebar .pc-filter-drawer__clear { display: none; }
+    .pc-filter-sidebar .pc-filter-drawer__bottom { padding: 16px 0 0; border-top: 0; }
+  }
+
     /* Figma filter drawer (mobile) */
     .pc-filter-drawer { display: none; }
     @media (max-width: 749px) {
@@ -858,6 +894,54 @@
   </div>
 </div>
   <div class="pc-col-body">
+
+    <aside class="pc-filter-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
+      {%- if pc_vendors.size > 1 -%}
+      <details class="pc-filter-group" open><summary>Designer<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content"><div class="pc-filter-chips">
+          {%- for pc_v in pc_vendors -%}{%- if pc_v != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="vendor" data-value="{{ pc_v | escape }}">{{ pc_v | escape }}</button>{%- endif -%}{%- endfor -%}
+        </div></div>
+      </details>
+      {%- endif -%}
+      {%- if pc_shapes.size > 0 -%}
+      <details class="pc-filter-group" open><summary>Shape<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content">
+          {%- for pc_s in pc_shapes -%}{%- if pc_s != blank -%}
+            {%- assign pc_shape_value = '' -%}
+            {%- for pc_filter in collection.filters -%}{%- if pc_filter.param_name contains 'eyewear-frame-design' -%}{%- for pc_value in pc_filter.values -%}{%- if pc_value.label == pc_s -%}{%- assign pc_shape_value = pc_value.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
+            {%- if pc_shape_value != blank -%}<a class="pc-filter-row" href="{{ collection.url }}?{{ pc_shape_param }}={{ pc_shape_value | url_encode }}"><span class="pc-filter-check"></span>{{ pc_s | escape }}</a>{%- endif -%}
+          {%- endif -%}{%- endfor -%}
+        </div>
+      </details>
+      {%- endif -%}
+      {%- if pc_colours.size > 0 -%}
+      <details class="pc-filter-group" open><summary>Colour<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content"><div class="pc-filter-chips">
+          {%- for pc_c in pc_colours -%}{%- if pc_c != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_c | escape }}">{{ pc_c | escape }}</button>{%- endif -%}{%- endfor -%}
+        </div></div>
+      </details>
+      {%- endif -%}
+      {%- if pc_materials.size > 0 -%}
+      <details class="pc-filter-group" open><summary>Material<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content"><div class="pc-filter-chips">
+          {%- for pc_m in pc_materials -%}{%- if pc_m != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_m | escape }}">{{ pc_m | escape }}</button>{%- endif -%}{%- endfor -%}
+        </div></div>
+      </details>
+      {%- endif -%}
+      {%- if pc_sizes.size > 0 -%}
+      <details class="pc-filter-group" open><summary>Size<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content"><div class="pc-filter-chips">
+          {%- for pc_s in pc_sizes -%}{%- if pc_s != blank -%}<button type="button" class="pc-filter-chip" data-pc-filter="tags" data-value="{{ pc_s | escape }}">{{ pc_s | escape }}</button>{%- endif -%}{%- endfor -%}
+        </div></div>
+      </details>
+      {%- endif -%}
+      <details class="pc-filter-group" open><summary>Price<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
+        <div class="pc-filter-group__content"><div class="pc-filter-price">
+          <label>Min<input type="number" id="pc-side-min" placeholder="0"></label>
+          <label>Max<input type="number" id="pc-side-max" placeholder="5000"></label>
+        </div></div>
+      </details>
+    </aside>
     <aside class="pc-col-sidebar" aria-label="{{ 'sections.parischic_collection.filters' | t }}">
       {%- render 'facets',
         results: collection,
@@ -1154,6 +1238,7 @@
         var i = selected[key].indexOf(value);
         if (i >= 0) selected[key].splice(i, 1); else selected[key].push(value);
         chip.classList.toggle('is-active', i < 0);
+        if (!chip.closest('.pc-filter-drawer')) apply();
         return;
       }
       if (e.target.closest('[data-pc-filter-clear]')) {
@@ -1169,11 +1254,15 @@
       }
     });
 
+    document.addEventListener('input', function (e) {
+      if (e.target.id === 'pc-side-min' || e.target.id === 'pc-side-max') apply();
+    });
+
     function apply() {
       var vendors = selected.vendor || [];
       var terms = [].concat(selected.tags || []);
-      var min = Number(drawer.querySelector('#pc-filter-min')?.value || 0) * 100;
-      var max = Number(drawer.querySelector('#pc-filter-max')?.value || 0) * 100;
+      var min = Number((drawer.querySelector('#pc-filter-min') || document.querySelector('#pc-side-min'))?.value || 0) * 100;
+      var max = Number((drawer.querySelector('#pc-filter-max') || document.querySelector('#pc-side-max'))?.value || 0) * 100;
       var shown = 0;
       var total = 0;
       document.querySelectorAll('#product-grid > li').forEach(function (li) {
