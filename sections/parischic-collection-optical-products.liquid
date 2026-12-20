@@ -728,6 +728,7 @@
     endif
   endfor
 -%}
+      {%- paginate collection.products by 250 -%}
       {%- assign pc_vendor_str = '' -%}
       {%- assign pc_shape_str = '' -%}
       {%- assign pc_colour_str = '' -%}
@@ -752,8 +753,7 @@
           {%- if pc_tn == 'narrow' or pc_tn == 'medium' or pc_tn == 'wide' -%}{%- assign pc_size_str = pc_size_str | append: pc_t | strip | append: ',' -%}{%- endif -%}
         {%- endfor -%}
       {%- endfor -%}
-      {%- assign pc_diag_count = 0 -%}{%- for pc_x in collection.products -%}{%- assign pc_diag_count = pc_diag_count | plus: 1 -%}{%- endfor -%}
-      <!-- PC_DIAG products={{ pc_diag_count }} all={{ collection.all_products_count }} str={{ pc_vendor_str }} -->
+      {%- endpaginate -%}
       {%- assign pc_vendors = pc_vendor_str | split: ',' | uniq -%}
       {%- assign pc_shapes = pc_shape_str | split: ',' | uniq -%}
       {%- assign pc_colours = pc_colour_str | split: ',' | uniq -%}
