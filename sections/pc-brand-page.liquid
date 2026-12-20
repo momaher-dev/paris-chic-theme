@@ -85,21 +85,31 @@
     .pc-brand__chip{padding:8px 16px;border:1px solid #DDD8D0;border-radius:999px;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#0A1128}
     .pc-brand__products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
     .pc-brand__item[hidden]{display:none}
-    .pc-brand__more{padding-block:64px}
+    /* Figma-matching product card (scoped to brand pages) */
+    .pc-brand__item .pc-card__media{aspect-ratio:1/1;background:#E5E5E5;border-radius:4px}
+    .pc-brand__item .pc-card__media img{padding:0}
+    .pc-brand__item .pc-card__heart{width:36px;height:36px;top:12px;right:12px}
+    .pc-brand__item .pc-card__add{width:36px;height:36px;bottom:12px;right:12px}
+    .pc-brand__item .pc-card__brand{margin:8px 0 0;font-size:1.2rem;font-weight:500;letter-spacing:0;text-transform:none;color:#6B6B6B}
+    .pc-brand__item .pc-card__name{font-size:1.5rem;line-height:2.2rem;color:#111111}
+    .pc-brand__item .pc-card__price{margin:0;font-size:1.5rem;font-weight:600;color:#111111}
+    .pc-brand__more{padding-block:80px}
     .pc-brand__more-head{display:flex;align-items:center;justify-content:space-between;margin-block-end:24px}
-    .pc-brand__more-head h2{margin:0;font-family:var(--font-heading-family);font-size:3.2rem}
-    .pc-brand__more-head a{font-size:1.4rem;font-weight:600;color:#0A1128}
+    .pc-brand__more-head h2{margin:0;font-family:inherit;font-size:2.8rem;font-weight:600;color:#111111}
+    .pc-brand__more-head a{font-size:1.5rem;font-weight:500;color:#6B6B6B;text-decoration:none}
     .pc-brand__more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-    .pc-brand__more-card{text-decoration:none;color:#0A1128}
-    .pc-brand__more-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#EFEAE4}
-    .pc-brand__more-card p{margin:8px 0 0;font-size:1.4rem;color:#0A1128}
+    .pc-brand__more-card{text-decoration:none;color:#111111}
+    .pc-brand__more-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#CFCFCF}
+    .pc-brand__more-card p{margin:8px 0 0;font-size:1.8rem;font-weight:600;color:#111111}
     .pc-brand__load{display:flex;margin:48px auto 0;padding:14px 28px;align-items:center;justify-content:center;background:transparent;color:#111111;border:1px solid #111111;outline:none;cursor:pointer;font-family:inherit;font-size:1.4rem;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none}
     @media screen and (max-width:749px){
       .pc-brand__hero-grid{grid-template-columns:1fr;gap:24px}
       .pc-brand__media{height:360px;aspect-ratio:auto}
       .pc-brand__body{height:auto}
       .pc-brand__title{font-size:3.2rem}
-      .pc-brand__products,.pc-brand__more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .pc-brand__products,.pc-brand__more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .pc-brand__more-head h2{font-size:2rem}
+      .pc-brand__more-card p{font-size:1.5rem}
       .pc-brand__load{width:100%;padding-inline:0;font-size:1.3rem}
     }
   </style>
@@ -170,7 +180,7 @@
       <div class="pc-brand__more">
         <div class="pc-brand__more-head">
           <h2>{{ 'sections.designer.more_designers' | t }}</h2>
-          <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }} &#8594;</a>
+          <a href="{{ routes.all_products_collection_url }}">{{ 'sections.designer.all_designers' | t }}</a>
         </div>
         <div class="pc-brand__more-grid">
       <a class="pc-brand__more-card" href="{{ routes.collections_url }}/bali"><img src="{{ 'brand-bali.jpg' | asset_url }}" width="1124" height="900" loading="lazy" alt="Bali Eyewear"><p>Bali Eyewear</p></a>
