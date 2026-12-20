@@ -495,12 +495,13 @@
     .header__heading-logo-wrapper img { width: 140px; max-width: none; height: 50px; max-height: 50px; }
     .pc-header-search { flex-basis: 221px; width: 221px; max-width: 221px; border-radius: 6px; padding: 0 12px; height: 38px; }
     .header__icons { gap: 18px; }
+    .header.header--middle-left .header__inline-menu { margin-left: 8px; }
     .header__icon, .header__icon--cart { width: 24px; height: 24px; }
     .header__icon .svg-wrapper, .header__icon--cart .svg-wrapper, .header__icon--cart .icon { width: 24px; height: 24px; }
   }
 
   @media screen and (min-width: 1400px) {
-    .header.page-width { max-width: 1440px; padding-left: 120px; padding-right: 120px; }
+    .header.page-width { max-width: 1440px; padding-left: 120px !important; padding-right: 120px !important; }
   }
 {%- endstyle -%}
 
