@@ -151,14 +151,14 @@
         <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.colour' | t }}</button>
         <button type="button" class="pc-brand__chip">{{ 'sections.parischic_collection.price' | t }}</button>
       </div>
+      {%- comment -%}Show the full designer catalog; the old 8-item limit + ?page=2 link reloaded the same 8 cards.{%- endcomment -%}
+      {%- paginate collection.products by 250 -%}
       <div class="pc-brand__products">
-        {%- for product in collection.products limit: 8 -%}
+        {%- for product in collection.products -%}
           {% render 'pc-collection-card', product: product %}
         {%- endfor -%}
       </div>
-      {%- if collection.products_count > 8 -%}
-        <a class="pc-brand__load" href="{{ collection.url }}?page=2">{{ 'sections.parischic_collection.load_more' | t }}</a>
-      {%- endif -%}
+      {%- endpaginate -%}
 
       <div class="pc-brand__more">
         <div class="pc-brand__more-head">
