@@ -713,5 +713,13 @@
         mark();
       })();
     </script>
+<script>
+(function(){
+  var bad=/Dubai Festival City|opening hours|appointment|book a fitting|fitting session|visit our boutique|visit the store|in-person experience|كشك برؤية كبيرة|دبي فستيفال سيتي|ساعات العمل|موعد للقياس|زيارة المتجر دون موعد|حجز تجربة قياس|حجز موعد|بوتيكنا|زيارة متجرنا/i;
+  document.querySelectorAll('main .rte p, main .rte li, main .rte h2, main .rte h3').forEach(function(el){
+    if(bad.test(el.textContent||'')) el.hidden=true;
+  });
+})();
+</script>
   {%- render 'foxify-footer' -%}{% sections 'foxify-footer-group' %}</body>
 </html>

@@ -450,8 +450,6 @@
       "free_delivery_text": "Free shipping on orders over 500 AED",
       "easy_returns": "14-Day Returns",
       "easy_returns_text": "Easy returns within 14 days",
-      "visit_us": "Visit Us",
-      "visit_us_text": "Try on in-store in Dubai",
       "payment_options": "Payment Options",
       "payment_options_text": "Visa, Mastercard, Amex & more"
     },
@@ -584,8 +582,6 @@
       "slide_3_heading": "Parisian Design in Dubai",
       "slide_3_bullet_1_label": "European elegance, local ease:",
       "slide_3_bullet_1_text": "Luxury design delivered to your door with free shipping across the UAE.",
-      "slide_3_bullet_2_label": "On your schedule:",
-      "slide_3_bullet_2_text": "Enjoy next-day delivery or book an exclusive fitting session with 'Try Before You Buy'.",
       "slide_3_bullet_3_label": "Risk-free style:",
       "slide_3_bullet_3_text": "Shop with confidence thanks to our seamless 14-day return policy.",
       "slide_4_heading": "1-Year Warranty",
@@ -661,8 +657,6 @@
       "link_privacy": "Privacy Policy",
       "link_refund": "Refund & Return Policy",
       "link_faq": "FAQ",
-      "get_directions": "Get Directions",
-      "hours": "Mon–Sat 10AM–10PM · Sun 10AM–12AM",
       "newsletter_heading": "CHIC CLUB SIGN-UP",
       "newsletter_text": "Subscribe to our Newsletter and get all the exclusive updates, new arrivals, and insider-only discounts.",
       "sign_up_discount": "Sign up and get 25% off your first online purchase",
@@ -733,26 +727,12 @@
       "related_title": "You may also like",
       "try_it_now": "Try it now"
     },
-    "visit_us": {
-      "subtitle": "Visit Us",
-      "title": "Try Before You Buy in Dubai",
-      "body": "Explore our full collection online at parischic.ae, where your next frame is simply a click away.\nOr prefer the physical touch? Visit our boutique at Dubai Festival City Mall for a personalized styling session.\nView the world through creative lenses.",
-      "button_1_text": "FIND OUR STORE",
-      "button_3_text": "→ JOIN THE CHIC CLUB",
-      "offer_line": "Sign up & get 25% off your first purchase"
-    },
     "contact_page": {
       "get_in_touch": "Have a question or comment?",
       "contact_body": "We'd love to hear from you — please use the form to send us your message or thoughts.",
       "info_heading": "Get In Touch",
       "info_body": "If you have an issue or question that requires immediate assistance, you can reach us directly via phone or email. Our team is ready to help you find the perfect frame.",
       "info_phone_label": "TEXT:",
-      "info_address_label": "Address:",
-      "info_address": "Dubai Festival City, Dubai, United Arab Emirates",
-      "info_hours_label": "Opening Hours:",
-      "info_hours": "Mon–Sat 10:00AM–10:00PM, Sun 10:00AM–12:00AM",
-      "map_heading": "Find Us in Dubai Festival City",
-      "hours_mon_sat": "Mon–Sat: 10:00 AM – 10:00 PM",
       "hours_sun": "Sun: 10:00 AM – 12:00 AM"
     },
     "chic_club": {
