@@ -63,7 +63,6 @@
     .pc-brand__hero-grid{display:grid;grid-template-columns:588px minmax(0,1fr);gap:64px;padding-block:24px 48px;align-items:start}
     .pc-brand__media{aspect-ratio:1/1;height:588px;border-radius:2px;overflow:hidden;background:#EFEAE4}
     .pc-brand__media img{width:100%;height:100%;object-fit:cover;display:block}
-    .pc-brand__dots{display:flex;justify-content:center;gap:10px;margin-block-start:16px;font-size:1.2rem;letter-spacing:.25em}
     .pc-brand__body{height:588px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
     .pc-brand__eyebrow{margin:0;font-size:1.2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#43485C}
     .pc-brand__title{margin:0;font-family:var(--font-heading-family);font-size:4.8rem;line-height:1.2;font-weight:700}
@@ -127,7 +126,6 @@
       <div class="pc-brand__hero-grid">
         <div>
           <div class="pc-brand__media"><img src="{{ hero_asset | asset_url }}" width="1124" height="900" loading="eager" fetchpriority="high" alt="{{ brand | escape }}"></div>
-          <div class="pc-brand__dots" aria-hidden="true">&#9679; &nbsp; &#9675; &nbsp; &#9675;</div>
         </div>
         <div class="pc-brand__body">
           <div>
