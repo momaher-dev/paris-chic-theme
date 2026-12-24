@@ -1,23 +1,37 @@
 <style>
-  .pc-faq{max-width:1200px;margin-inline:auto;padding:48px 24px 80px;color:#0A1128;font-family:var(--font-body-family)}
-  .pc-faq__title{margin:0 0 32px;font-family:var(--font-heading-family);font-size:3.2rem;line-height:1.2;font-weight:600}
+  .pc-faq{max-width:900px;margin-inline:auto;padding:48px 24px 80px;color:#0A1128;font-family:var(--font-body-family)}
+  .pc-faq__title{margin:0 0 24px;font-family:var(--font-heading-family);font-size:3.2rem;line-height:1.2;font-weight:600;text-align:start}
+  .pc-faq__group{margin:0 0 48px}
+  .pc-faq__group-title{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #0A1128;font-family:var(--font-heading-family);font-size:2.2rem;font-weight:600;color:#A4161A;text-align:start}
+  .pc-faq__cat{margin:28px 0 8px;font-size:1.2rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#43485C;text-align:start}
   .pc-faq__item{border-bottom:1px solid #DDD8D0}
-  .pc-faq__item:first-child{border-top:1px solid #DDD8D0}
-  .pc-faq__item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:1.4rem;font-weight:600;color:#0A1128;cursor:pointer}
+  .pc-faq__item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:1.4rem;font-weight:600;color:#0A1128;cursor:pointer;text-align:start}
   .pc-faq__item summary::-webkit-details-marker{display:none}
   .pc-faq__item summary svg{width:18px;height:18px;flex:0 0 auto;transition:transform .2s ease}
   .pc-faq__item[open] summary svg{transform:rotate(180deg)}
-  .pc-faq__answer{margin:0;padding:0 0 20px;font-size:1.4rem;line-height:1.7;color:#43485C;max-width:760px}
-  @media screen and (max-width:749px){.pc-faq__title{font-size:2.4rem}}
+  .pc-faq__answer{margin:0;padding:0 0 18px;font-size:1.4rem;line-height:1.8;color:#43485C;white-space:normal}
+  @media screen and (max-width:749px){.pc-faq__title{font-size:2.4rem}.pc-faq__group-title{font-size:1.8rem}}
 </style>
 <div class="pc-faq">
   <h1 class="pc-faq__title">{{ 'sections.pc_faq.title' | t }}</h1>
-  {%- for i in (1..11) -%}
-    {%- assign qkey = 'sections.pc_faq.q' | append: i -%}
-    {%- assign akey = 'sections.pc_faq.a' | append: i -%}
-    <details class="pc-faq__item">
-      <summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary>
-      <p class="pc-faq__answer">{{ akey | t }}</p>
-    </details>
-  {%- endfor -%}
+  {%- assign uae_cats = '1,6,10,16' | split: ',' -%}
+  {%- assign sa_cats = '1,5,10,13,16' | split: ',' -%}
+  <section class="pc-faq__group">
+    <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.uae_title' | t }}</h2>
+    {%- for i in (1..17) -%}
+      {%- if uae_cats contains i -%}{%- assign ci = uae_cats | where: i -%}{%- for c in uae_cats -%}{%- if c == i -%}{%- assign ckey = 'sections.pc_faq.uae_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}{%- endif -%}
+      {%- assign qkey = 'sections.pc_faq.uae_q' | append: i -%}
+      {%- assign akey = 'sections.pc_faq.uae_a' | append: i -%}
+      <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
+    {%- endfor -%}
+  </section>
+  <section class="pc-faq__group">
+    <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.sa_title' | t }}</h2>
+    {%- for i in (1..17) -%}
+      {%- for c in sa_cats -%}{%- if c == i -%}{%- assign ckey = 'sections.pc_faq.sa_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}
+      {%- assign qkey = 'sections.pc_faq.sa_q' | append: i -%}
+      {%- assign akey = 'sections.pc_faq.sa_a' | append: i -%}
+      <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
+    {%- endfor -%}
+  </section>
 </div>
