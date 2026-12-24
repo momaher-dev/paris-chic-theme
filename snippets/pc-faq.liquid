@@ -14,12 +14,15 @@
 </style>
 <div class="pc-faq">
   <h1 class="pc-faq__title">{{ 'sections.pc_faq.title' | t }}</h1>
-  {%- assign uae_cats = '1,6,10,16' | split: ',' -%}
-  {%- assign sa_cats = '1,5,10,13,16' | split: ',' -%}
   <section class="pc-faq__group">
     <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.uae_title' | t }}</h2>
     {%- for i in (1..17) -%}
-      {%- assign istr = i | append: '' -%}{%- for c in uae_cats -%}{%- if c == istr -%}{%- assign ckey = 'sections.pc_faq.uae_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}
+      {%- case i -%}
+        {%- when 1 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.uae_c1' | t }}</h3>
+        {%- when 6 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.uae_c2' | t }}</h3>
+        {%- when 10 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.uae_c3' | t }}</h3>
+        {%- when 16 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.uae_c4' | t }}</h3>
+      {%- endcase -%}
       {%- assign qkey = 'sections.pc_faq.uae_q' | append: i -%}
       {%- assign akey = 'sections.pc_faq.uae_a' | append: i -%}
       <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
@@ -28,7 +31,13 @@
   <section class="pc-faq__group">
     <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.sa_title' | t }}</h2>
     {%- for i in (1..17) -%}
-      {%- assign istr = i | append: '' -%}{%- for c in sa_cats -%}{%- if c == istr -%}{%- assign ckey = 'sections.pc_faq.sa_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}
+      {%- case i -%}
+        {%- when 1 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.sa_c1' | t }}</h3>
+        {%- when 5 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.sa_c2' | t }}</h3>
+        {%- when 10 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.sa_c3' | t }}</h3>
+        {%- when 13 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.sa_c4' | t }}</h3>
+        {%- when 16 -%}<h3 class="pc-faq__cat">{{ 'sections.pc_faq.sa_c5' | t }}</h3>
+      {%- endcase -%}
       {%- assign qkey = 'sections.pc_faq.sa_q' | append: i -%}
       {%- assign akey = 'sections.pc_faq.sa_a' | append: i -%}
       <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
