@@ -728,7 +728,7 @@
   var main=document.querySelector('main'), rte=main&&main.querySelector('.rte');
   if(!rte) return;
   main.classList.add('pc-policy');
-  rte.innerHTML=rte.innerHTML.replace(/تتحمل المتجر/g,'يتحمل المتجر').replace(/أي\s*(<\/p>|<br\s*\/?>|<p[^>]*>)\s*/g,'أي ').replace(/another\s*(<\/p>|<br\s*\/?>|<p[^>]*>)\s*/g,'another ').replace(/<br\s*\/?>/gi,'</p><p>');
+  rte.innerHTML=rte.innerHTML.replace(/تتحمل المتجر/g,'يتحمل المتجر').replace(/عيبًا أو أي[\s\S]*?ظرف آخر/g,'عيبًا أو أي ظرف آخر').replace(/defect or another[\s\S]*?circumstance/g,'defect or another circumstance').replace(/<br\s*\/?>/gi,'</p><p>');
   Array.prototype.slice.call(rte.querySelectorAll('blockquote')).forEach(function(bq){
     while(bq.firstChild) bq.parentNode.insertBefore(bq.firstChild,bq);
     bq.remove();
