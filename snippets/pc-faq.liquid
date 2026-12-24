@@ -19,7 +19,7 @@
   <section class="pc-faq__group">
     <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.uae_title' | t }}</h2>
     {%- for i in (1..17) -%}
-      {%- if uae_cats contains i -%}{%- assign ci = uae_cats | where: i -%}{%- for c in uae_cats -%}{%- if c == i -%}{%- assign ckey = 'sections.pc_faq.uae_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}{%- endif -%}
+      {%- assign istr = i | append: '' -%}{%- for c in uae_cats -%}{%- if c == istr -%}{%- assign ckey = 'sections.pc_faq.uae_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}{%- endif -%}
       {%- assign qkey = 'sections.pc_faq.uae_q' | append: i -%}
       {%- assign akey = 'sections.pc_faq.uae_a' | append: i -%}
       <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
@@ -28,7 +28,7 @@
   <section class="pc-faq__group">
     <h2 class="pc-faq__group-title">{{ 'sections.pc_faq.sa_title' | t }}</h2>
     {%- for i in (1..17) -%}
-      {%- for c in sa_cats -%}{%- if c == i -%}{%- assign ckey = 'sections.pc_faq.sa_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}
+      {%- assign istr = i | append: '' -%}{%- for c in sa_cats -%}{%- if c == istr -%}{%- assign ckey = 'sections.pc_faq.sa_c' | append: c -%}<h3 class="pc-faq__cat">{{ ckey | t }}</h3>{%- endif -%}{%- endfor -%}
       {%- assign qkey = 'sections.pc_faq.sa_q' | append: i -%}
       {%- assign akey = 'sections.pc_faq.sa_a' | append: i -%}
       <details class="pc-faq__item"><summary>{{ qkey | t }}<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6.5L9 11.5l5-5"/></svg></summary><p class="pc-faq__answer">{{ akey | t | newline_to_br }}</p></details>
