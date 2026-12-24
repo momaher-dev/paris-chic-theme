@@ -611,6 +611,8 @@
     >
       {%- if template.name == 'page' and page.handle == 'wishlist' -%}
         {%- render 'pc-wishlist' -%}
+      {%- elsif template.name == 'page' and page.handle == 'faq' -%}
+        {%- render 'pc-faq' -%}
       {%- else -%}
         {{ content_for_layout }}
       {%- endif -%}
