@@ -716,9 +716,11 @@
       })();
     </script>
 <style>
-  .pc-policy .rte p{margin:0 0 14px;line-height:1.7;font-size:1.4rem;color:#43485C}
-  .pc-policy .rte h2,.pc-policy .rte h3{margin:28px 0 12px;font-family:var(--font-heading-family);font-size:2.4rem;color:#0A1128}
-  .pc-policy .rte strong,.pc-policy .rte b{color:#0A1128}
+  .pc-policy .rte{max-width:900px;margin-inline:auto;color:#43485C}
+  .pc-policy .rte p{margin:0 0 14px;line-height:1.8;font-size:1.4rem;font-style:normal;color:#43485C}
+  .pc-policy .rte h2,.pc-policy .rte h3{margin:32px 0 12px;font-family:var(--font-heading-family);font-size:2.4rem;line-height:1.3;font-weight:600;font-style:normal;color:#0A1128;text-align:start}
+  .pc-policy .rte strong,.pc-policy .rte b{color:#0A1128;font-weight:600}
+  .pc-policy .rte blockquote{border:0;margin:0;padding:0;font-style:normal}
 </style>
 <script>
 (function(){
@@ -727,12 +729,17 @@
   if(!rte) return;
   main.classList.add('pc-policy');
   rte.innerHTML=rte.innerHTML.replace(/تتحمل المتجر/g,'يتحمل المتجر');
+  Array.prototype.slice.call(rte.querySelectorAll('blockquote')).forEach(function(bq){
+    while(bq.firstChild) bq.parentNode.insertBefore(bq.firstChild,bq);
+    bq.remove();
+  });
   var h1=(main.querySelector('h1')?.textContent||'').trim();
   var dup=/^(Refund & Return Policy|Return & Exchange Policy|Shipping Policy|Privacy Policy|سياسة الاسترجاع والاستبدال|سياسة الإرجاع والاستبدال|سياسة الشحن|سياسة الخصوصية)$/;
   Array.prototype.slice.call(rte.children).forEach(function(el,i){
     var t=(el.textContent||'').replace(/\s+/g,' ').trim();
-    if(!t&&el.tagName==='P'){el.remove();return;}
+    if(!t&&/^(P|H1|H2|H3)$/.test(el.tagName)){el.remove();return;}
     if(i<3&&(t===h1||dup.test(t))){el.remove();return;}
+    if(/^H[23]$/.test(el.tagName)) el.innerHTML=(el.innerHTML||'').replace(/^\s*\.\s*/,'');
     el.querySelectorAll('br').forEach(function(br){if(!(br.nextSibling&&(br.nextSibling.textContent||'').trim()))br.remove();});
   });
 })();
