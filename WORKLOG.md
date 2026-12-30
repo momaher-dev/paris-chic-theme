@@ -177,3 +177,9 @@
 - FILES: locales/en.default.json, locales/ar.json, WORKLOG.md
 - VERIFIED: Both locale JSON files parse; `grep -rn -E 'TBC|قيد التأكيد' locales sections` returns 0 results; scoped diff shows exactly two changed lines (the `sections.pc_cart.trust_returns` values), all other trust strings unchanged. No local dev server was listening on 929x, so a live cart render was not re-checked — this is a string-value-only change and cannot introduce Liquid errors.
 - NOTES: No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-30 03:37 — Return & Exchange Form
+- DID: Added a bilingual Return & Exchange request form directly under the policy content on /pages/refund-return-policy (and /ar-ae equivalent), plus a footer Customer Care link anchored to #return-exchange. Confirmed issue #2 (TBC) was already fixed in commit 23186ed; no changes made for it.
+- FILES: sections/parischic-return-exchange-form.liquid (new), templates/page.policy.json, sections/parischic-footer.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
+- VERIFIED: Both locale files parse (Shopify comment header stripped); 27 new EN/AR keys with full parity and all 27 referenced in the section; template and section schema JSON valid; shopify theme check (full theme root) reports 0 offenses in the new section or changed files. No live render check: shopify theme dev did not come up (CLI auth blocked, issue #7), so EN/AR 1440/375 visual verification is still pending.
+- NOTES: Native {% form 'contact' %} only — submissions go to the store contact inbox (no RMA number, return label or app). No push, publish or commit.

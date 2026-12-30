@@ -3,9 +3,14 @@
     "main": {
       "type": "parischic-policy-page",
       "settings": {}
+    },
+    "return_exchange": {
+      "type": "parischic-return-exchange-form",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "return_exchange"
   ]
 }
