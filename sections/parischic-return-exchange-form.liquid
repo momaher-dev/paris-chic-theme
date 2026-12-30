@@ -1,3 +1,4 @@
+{%- if section.settings.only_handle == blank or page.handle == section.settings.only_handle -%}
 {%- assign rex_heading = section.settings.heading -%}
 {%- if rex_heading == blank -%}
   {%- assign rex_heading = 'sections.return_exchange_form.heading' | t -%}
@@ -351,6 +352,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -369,6 +371,12 @@
       "id": "subtitle",
       "label": "Subtitle override (blank uses translated default)",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "only_handle",
+      "label": "Only render on page handle (blank = all pages)",
+      "default": "refund-return-policy"
     },
     {
       "type": "header",

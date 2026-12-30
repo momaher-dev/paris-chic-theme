@@ -194,3 +194,9 @@
 - FILES: sections/parischic-return-exchange-form.liquid (new), templates/page.policy.json, sections/parischic-footer.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
 - VERIFIED: Both locale files parse (Shopify comment header stripped); 27 new EN/AR keys with full parity and all 27 referenced in the section; template and section schema JSON valid; shopify theme check (full theme root) reports 0 offenses in the new section or changed files. No live render check: shopify theme dev did not come up (CLI auth blocked, issue #7), so EN/AR 1440/375 visual verification is still pending.
 - NOTES: Native {% form 'contact' %} only — submissions go to the store contact inbox (no RMA number, return label or app). No push, publish or commit.
+
+### 2026-12-30 04:00 — Return & Exchange Form on default page template
+- DID: Live /en-ae/pages/refund-return-policy uses the Default page template (main-page), not page.policy.json, so the form did not render despite the GitHub→Shopify sync working (footer link was live in EN + AR). Wired parischic-return-exchange-form into templates/page.json after main with an editable only_handle setting set to refund-return-policy, and guarded the section output on page.handle so it appears only on that page.
+- FILES: sections/parischic-return-exchange-form.liquid, templates/page.json, WORKLOG.md
+- VERIFIED: Section schema and template JSON parse; balanced Liquid if/endif. Live DOM check pending after sync.
+- NOTES: No push to Shopify CLI, no publish; relies on the existing GitHub→Shopify theme sync from main.
