@@ -188,3 +188,9 @@
 - FILES: assets/favicon.svg, layout/theme.liquid, WORKLOG.md
 - VERIFIED: Static diff — only the head icon block changed; SVG parses as XML; no other theme files touched. Network/render verification still needs a local preview (dev server is blocked on Shopify CLI device auth, issue #7).
 - NOTES: Merchant can still set a custom brand favicon in Theme settings without a code change. No push or publish. Not committed (commit only on explicit request).
+
+### 2026-12-30 03:37 — Return & Exchange Form
+- DID: Added a bilingual Return & Exchange request form directly under the policy content on /pages/refund-return-policy (and /ar-ae equivalent), plus a footer Customer Care link anchored to #return-exchange. Confirmed issue #2 (TBC) was already fixed in commit 23186ed; no changes made for it.
+- FILES: sections/parischic-return-exchange-form.liquid (new), templates/page.policy.json, sections/parischic-footer.liquid, locales/en.default.json, locales/ar.json, WORKLOG.md
+- VERIFIED: Both locale files parse (Shopify comment header stripped); 27 new EN/AR keys with full parity and all 27 referenced in the section; template and section schema JSON valid; shopify theme check (full theme root) reports 0 offenses in the new section or changed files. No live render check: shopify theme dev did not come up (CLI auth blocked, issue #7), so EN/AR 1440/375 visual verification is still pending.
+- NOTES: Native {% form 'contact' %} only — submissions go to the store contact inbox (no RMA number, return label or app). No push, publish or commit.
